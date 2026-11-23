@@ -1,0 +1,130 @@
+# Main specification.
+# Frozen on 2026-11-22 (step 8) before any hypothesis was estimated: committed and tagged
+# (git tag spec-frozen). From here, changes are logged in `amendments` with a date and a
+# reason, never edited silently. Diagnostics (step 7) came first, so their results are
+# recorded in docs/DATA_NOTES.md and reflected below.
+
+status: frozen
+frozen_on: 2026-11-22
+
+sample:
+  frequency: quarterly
+  start: 2005Q1
+  end: latest
+  pandemic_quarters: [2020Q2, 2020Q3, 2020Q4, 2021Q1, 2021Q2]   # indicator variables
+  exclude_student_loans_from_delinquency: true
+
+variables:
+  spending: PCECC96   # quarterly real PCE; monthly PCEC96 starts in 2007, after the 2005Q1 sample start
+  credit: REVOLSL
+  burden: TDSP
+  instrument: DRTSCLCC
+  deflator: PCEPI
+  # Recursive ordering for the credit shock, first to last
+  ordering: [UNRATE, DSPIC96, PCEPI, PCECC96, REVOLSL, TDSP, FEDFUNDS]
+
+local_projections:
+  horizons: 20          # quarters
+  lags: 4
+  outcome_form: cumulative log change from t-1
+  bands: [0.68, 0.90]
+  standard_errors: lag-augmented robust
+  support_horizons: [1, 4]     # H1 needs a positive significant cumulative response somewhere in quarters 1-4
+  headline: cumulative net effect at 20 quarters
+  returns_to_zero: horizon estimated with a confidence band
+
+var:
+  lags: 4
+  check_stability: true   # all companion-matrix eigenvalues inside the unit circle
+
+instrument:
+  method: two-stage least squares at each horizon
+  extra_controls: [lagged delinquency, UNRATE]
+  report_first_stage: true
+  if_weak: present the recursive estimates as the main H1 result and label them as such
+
+placebo:
+  test: shock at t regressed on spending at t-4 to t-1
+  reading: any response signals a confounded shock
+
+threshold:
+  variable: TDSP
+  lag: 1
+  trim: 0.15
+  bootstrap_reps: 1000
+  interval: likelihood-ratio inversion (Hansen)
+  cross_checks: [median split, continuous interaction, debt recursion]
+
+  # The burden tracks time: every high-burden quarter is in 2006-2012, every low-burden quarter in
+  # 2015-2026 (see docs/DATA_NOTES.md). A threshold in the level of TDSP therefore cannot be told
+  # apart from "before versus after the financial crisis". Two checks are fixed in advance.
+  identification:
+    problem: burden level is confounded with the 2007-2012 crisis period
+    checks:
+      detrended_burden:
+        variable: gap between TDSP and its one-sided Hodrick-Prescott trend   # no look-ahead
+        hp_lambda: 400000        # the BIS convention for financial-cycle gaps (credit-to-GDP gap)
+        burn_in_quarters: 12     # early gaps are unreliable while the trend has little data
+        question: does a threshold remain once the slow fall in burden is removed?
+      exclude_crisis:
+        drop_quarters: [2007Q4, 2012Q4]    # inclusive; the span in which TDSP was above 12%
+        question: does the regime difference keep its sign without the crisis?
+    not_separable_if: The main threshold test rejects, but the detrended-burden test does not, or the regime difference changes sign when the crisis quarters are dropped.
+    then_report: H2 as not separable from the crisis, not as supported
+
+  # Step 7: TDSP tests as a unit root (ADF and KPSS agree, 2005Q1-2026Q2; see docs/DATA_NOTES.md).
+  # Hansen's method assumes a stationary threshold variable, so this is a stated limitation, not a
+  # reason to change the variable. The level stays the main threshold variable (the number readers
+  # can interpret); the detrended-burden and without-crisis checks above are the safeguards.
+  stationarity:
+    main_variable: level of TDSP
+    limitation: TDSP is very persistent in a sample with one large hump, so the threshold test may over-reject
+
+h3:
+  primary_groups: [age, neighborhood_income]
+  secondary_groups: [loan_type]
+  lead_lag_max: 8
+  # Step 7: group delinquency series are persistent and ambiguous in levels and differences.
+  # Main lead-lag and Granger tests use first differences; the same tests on levels are a
+  # robustness check. The aggregate is differenced the same way.
+  series_form: first differences
+  levels_check: true
+  aggregate_excludes_tested_group: true
+  smooth_aggregate_like_income_file: true
+  multiple_testing: holm
+  parallel_analysis_reps: 5000
+  stress_index:
+    definition: first principal component of the standardized group delinquency series, by age and by income separately
+    rolling_share_window_quarters: 32    # eight years; cut first if time runs short
+
+inference:
+  alpha: 0.05
+  threshold_null_pvalue: 0.10
+
+kill_conditions:
+  H1: No significant spending response at any horizon in both local projections and the VAR.
+  H2: No-threshold null not rejected (bootstrap p > 0.10), or responses statistically equal on both sides.
+  H3: No primary group leads the aggregate, and no component beyond the first exceeds noise in parallel analysis.
+
+support_rules:
+  - H1 is supported if the cumulative response of real spending is positive and significant within quarters 1-4, the return-to-zero horizon has a confidence band, and the 20-quarter net effect is reported as the headline.
+  - A hypothesis is supported only if local projections and the VAR agree in sign at the tested horizons.
+  - H2 is supported only if the main threshold test rejects (p <= 0.10), the detrended-burden test also rejects (p <= 0.10) with the same sign of regime difference, and that sign holds when the crisis quarters are dropped. Otherwise H2 is reported as refuted or as not separable from the crisis, per the kill conditions. Intervals are reported either way.
+  - H3 is fully supported if both tests pass and partially supported if one passes.
+  - Refuted hypotheses are reported, not dropped.
+
+robustness:
+  - drop pandemic quarters
+  - end sample in 2019
+  - reverse the ordering of spending and credit
+  - consumer debt-service ratio (CDSP) instead of total
+  - durables instead of total spending
+  - revolving instead of total credit
+  - 30+ instead of 90+ days delinquent
+  - 2 and 6 lags
+  - 10 and 20 percent trimming
+  - split the sample at 2015 and compare responses across the halves
+  - H3 lead-lag and Granger tests on levels instead of first differences
+  - threshold on the detrended burden and with the crisis quarters dropped (pre-registered under threshold.identification)
+
+amendments: []

@@ -1,0 +1,12 @@
+# Minimum versions. After installing, run `make lock` to record exact versions.
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+statsmodels>=0.14
+linearmodels>=6.0
+matplotlib>=3.8
+pyyaml>=6.0
+requests>=2.31
+openpyxl>=3.1
+python-dotenv>=1.0
+pytest>=8.0

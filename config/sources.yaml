@@ -1,0 +1,51 @@
+# Every input series, its source and its role in the analysis.
+# FRED IDs are confirmed against the API in step 2; `verified` flips to true then.
+
+fred:
+  # Outcomes
+  PCECC96:       {name: Real personal consumption expenditures (quarterly, from 1947), freq: Q, role: outcome, verified: true}
+  PCEC96:        {name: Real personal consumption expenditures (monthly, starts 2007; cross-check only), freq: M, role: reference, verified: true}
+  PCDGCC96:      {name: Real PCE, durable goods (quarterly, starts 2007), freq: Q, role: outcome, verified: true}
+
+  # Credit and the instrument
+  REVOLSL:       {name: Revolving consumer credit, freq: M, role: shock, verified: true}
+  TOTALSL:       {name: Total consumer credit, freq: M, role: shock, verified: true}
+  DRTSCLCC:      {name: Net share of banks tightening credit card standards (SLOOS), freq: Q, role: instrument, verified: true}
+
+  # Debt burden
+  TDSP:          {name: Household debt service ratio, freq: Q, role: threshold, verified: true}
+  CDSP:          {name: Consumer debt service ratio, freq: Q, role: threshold, verified: true}
+
+  # Controls
+  DSPIC96:       {name: Real disposable personal income, freq: M, role: control, verified: true}
+  PSAVERT:       {name: Personal saving rate, freq: M, role: control, verified: true}
+  FEDFUNDS:      {name: Effective federal funds rate, freq: M, role: control, verified: true}
+  TERMCBCCALLNS: {name: Commercial bank credit card interest rate (monthly label, observed quarterly), freq: M, role: control, verified: true}
+  UNRATE:        {name: Unemployment rate, freq: M, role: control, verified: true}
+  PCEPI:         {name: PCE price index, freq: M, role: deflator, verified: true}
+
+  # Debt recursion (H2 step 3): effective rate i = interest paid / debt, g = nominal income growth
+  DSPI:          {name: Nominal disposable personal income, freq: M, role: recursion, verified: true}
+  B069RC1:       {name: Personal interest payments, freq: M, role: recursion, verified: true}
+  CMDEBT:        {name: Household debt securities and loans, freq: Q, role: recursion, verified: true}
+
+nyfed:
+  quarterly_report:
+    name: Quarterly Report on Household Debt and Credit, underlying data
+    landing_page: https://www.newyorkfed.org/microeconomics/hhdc
+    tables:
+      - flow into serious delinquency by loan type
+      - flow into serious delinquency by age
+    # The newest release is found by trying recent quarters, newest first.
+    url_template: https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/hhd_c_report_{year}q{quarter}.xlsx
+    databank: https://www.newyorkfed.org/microeconomics/databank.html
+    contents_checked: false   # which tab holds age and loan-type flows is confirmed by inspection
+    role: outcome
+
+  income_quartiles:
+    name: Credit card flow into serious delinquency by zip-code income quartile
+    post: https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/
+    file_url: https://libertystreeteconomics.newyorkfed.org/wp-content/uploads/sites/2/2026/11/LSE_2026_scally-hhdc2026q3.xlsx
+    smoothing: four-quarter moving sum
+    span: unknown   # checked in step 4
+    role: outcome

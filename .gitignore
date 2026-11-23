@@ -1,0 +1,30 @@
+# Secrets
+.env
+
+# Data: raw downloads are rebuilt by `make fetch`; keep the manifest
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/MANIFEST.json
+data/processed/*
+!data/processed/.gitkeep
+
+# Outputs are rebuilt by the pipeline; commit final figures deliberately with git add -f
+outputs/figures/*
+!outputs/figures/.gitkeep
+outputs/tables/*
+!outputs/tables/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+
+# Quarto
+note/_output/
+note/.quarto/
+
+# OS
+.DS_Store
