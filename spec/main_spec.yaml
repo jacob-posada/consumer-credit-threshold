@@ -124,7 +124,22 @@ robustness:
   - 2 and 6 lags
   - 10 and 20 percent trimming
   - split the sample at 2015 and compare responses across the halves
+  - H1 long sample, 1970Q1 on, without the debt-service ratio (amendment 2026-11-22)
   - H3 lead-lag and Granger tests on levels instead of first differences
   - threshold on the detrended burden and with the crisis quarters dropped (pre-registered under threshold.identification)
 
-amendments: []
+amendments:
+  - date: 2026-11-22
+    added_before_running: true     # written before any long-sample estimate was produced
+    change: add a long-sample check for H1 to the robustness list
+    detail: >
+      Re-estimate the H1 local projections and VAR on 1970Q1 to the latest quarter, with the same
+      recursive ordering, lags, horizons, bands, pandemic indicator and 20-quarter headline, but
+      without the debt-service ratio, which only exists from 2005. The system is UNRATE, DSPIC96,
+      PCEPI, PCECC96, REVOLSL (real), FEDFUNDS. H2 and H3 are not extended, and the instrument is
+      not used in this check (DRTSCLCC starts in 1996).
+    reason: >
+      The first run of the main H1 specification (61-81 observations, 42 coefficients per equation)
+      gave bands too wide to read. A longer sample is the remedy that does not change the main
+      specification. The main result stays the frozen one; this is reported next to it, and a
+      disagreement between the two is reported, not resolved.
