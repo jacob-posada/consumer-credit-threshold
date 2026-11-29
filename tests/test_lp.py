@@ -132,3 +132,16 @@ def test_saving_rate_is_ordered_after_income_and_before_prices():
                           ["UNRATE", "DSPIC96", "PCEPI", "PCECC96", "real_REVOLSL", "TDSP", "FEDFUNDS", "PSAVERT"]}, index=idx)
     cols = list(h1.build_system(panel, saving=True).columns)
     assert cols.index("income_growth") + 1 == cols.index("saving_rate") < cols.index("inflation")
+
+
+def test_joint_test_detects_predictability_and_ignores_noise():
+    from src.models import h1
+
+    rng = np.random.default_rng(7)
+    idx = pd.period_range("1000Q1", periods=2000, freq="Q")
+    a = pd.Series(rng.normal(size=2000), index=idx)
+    y_pred = 0.3 * a.shift(1) + pd.Series(rng.normal(size=2000), index=idx)
+    y_noise = pd.Series(rng.normal(size=2000), index=idx)
+    regs = pd.DataFrame({"a_L1": a.shift(1), "a_L2": a.shift(2)})
+    assert h1._joint_test(y_pred, regs)["p"] < 0.01
+    assert h1._joint_test(y_noise, regs)["p"] > 0.01

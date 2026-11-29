@@ -175,3 +175,16 @@ amendments:
     reason: >
       The spec named the instrument but not its timing, and banks' standards act on credit with a delay.
       Choosing the lag on first-stage strength alone keeps the outcome out of the choice.
+  - date: 2026-11-29
+    added_before_running: true
+    change: make the placebo test informative
+    detail: >
+      The frozen placebo regresses the credit shock on spending growth at t-4 to t-1. Those lags are
+      already controls in the shock, so the test is zero by construction; it is still reported, labelled
+      as such. Added: regress the shock on information it was not built from, namely spending growth at
+      t-8 to t-6 (beyond the five lags) and t-1 to t-4 of the saving rate, banks' card lending standards
+      and card delinquency, each block separately and all jointly, with robust F tests. A rejection at 5%
+      in the joint test signals a confounded shock; block results are reported with it.
+    reason: >
+      The spec's version cannot fail, so it cannot check anything. This keeps its intent (the shock should
+      not be predictable from what came before) with a test that can fail.

@@ -204,6 +204,54 @@ def run_iv(panel: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, int]:
     return res, fs, lag
 
 
+def recursive_shock(panel: pd.DataFrame) -> pd.Series:
+    """The H1 credit shock: credit growth minus what the variables ordered before it (same quarter)
+    and five lags of the system explain. Same construction as the local projections."""
+    system = build_system(panel)
+    before = system[["unemployment", "income_growth", "inflation", "spending_growth"]]
+    ctrl = pd.concat([before, lp.lagged(system, spec()["local_projections"]["lags"] + 1)], axis=1)
+    data = pd.concat([system["credit_growth"].rename("x"), ctrl], axis=1).dropna()
+    _, resid, _ = lp.ols(data["x"].values, np.column_stack([np.ones(len(data)), data.drop(columns="x").values]))
+    return pd.Series(resid, index=data.index, name="credit_shock")
+
+
+def _joint_test(y: pd.Series, regs: pd.DataFrame) -> dict:
+    data = pd.concat([y.rename("y"), regs], axis=1).dropna()
+    X = np.column_stack([np.ones(len(data)), data[regs.columns].values])
+    beta, resid, xtx_inv = lp.ols(data["y"].values, X)
+    cov = lp.hc1_cov(X, resid, xtx_inv)
+    idx = list(range(1, X.shape[1]))
+    F = iv.robust_wald(beta, cov, idx)
+    from scipy import stats
+    p = float(1 - stats.f.cdf(F, len(idx), len(data) - X.shape[1]))
+    return {"F": F, "p": p, "n": len(data), "restrictions": len(idx)}
+
+
+def placebo(panel: pd.DataFrame) -> pd.DataFrame:
+    """Step 12. Can quarters before t predict the credit shock at t? If so, the shock is confounded.
+
+    (a) As frozen: the shock on spending growth at t-4..t-1. Those lags are already controls in the
+        shock, so this is zero by construction and is reported only to show that.
+    (b) Amendment 2026-11-29: the shock on information it was not built from: spending growth at
+        t-8..t-6 (beyond the five lags), and t-1..t-4 of the saving rate, lending standards and card
+        delinquency. Rejection at 5% signals a confounded shock.
+    """
+    shock = recursive_shock(panel)
+    g = 100 * np.log(panel[spec()["variables"]["spending"]]).diff()
+    rows = {}
+    rows["(a) spending growth t-4..t-1 (as frozen; zero by construction)"] = _joint_test(
+        shock, pd.concat({f"g_L{k}": g.shift(k) for k in range(1, 5)}, axis=1))
+    rows["(b1) spending growth t-8..t-6"] = _joint_test(
+        shock, pd.concat({f"g_L{k}": g.shift(k) for k in range(6, 9)}, axis=1))
+    outside = {"saving_rate": panel["PSAVERT"], "lending_standards": panel["DRTSCLCC"], "card_delinquency": panel["lt_cc"]}
+    for name, s in outside.items():
+        rows[f"(b) {name} t-4..t-1"] = _joint_test(shock, pd.concat({f"{name}_L{k}": s.shift(k) for k in range(1, 5)}, axis=1))
+    allb = pd.concat([g.shift(k).rename(f"g_L{k}") for k in range(6, 9)]
+                     + [s.shift(k).rename(f"{n}_L{k}") for n, s in outside.items() for k in range(1, 5)], axis=1)
+    rows["(b) all of the above jointly"] = _joint_test(shock, allb)
+    return pd.DataFrame(rows).T
+
+
 def load_long_panel(start: str = "1970Q1") -> pd.DataFrame:
     """Macro series only, from `start`, built from the raw FRED files (the long-sample check)."""
     from src.clean.macro import build_macro
@@ -278,6 +326,12 @@ def main() -> int:
         if weak:
             print("  Spec rule (instrument.if_weak): the recursive estimates are the main H1 result. The 2SLS bands are not "
                   "reliable; the Anderson-Rubin p-values (ar_p) remain valid but have little power.")
+
+    if "--placebo" in sys.argv:
+        print("\nPlacebo (step 12): can earlier quarters predict the credit shock? (robust F; p < 0.05 = confounded)")
+        pl = placebo(panel)
+        pl.to_csv(PATHS["tables"] / "h1_placebo.csv")
+        print(pl.round(3).to_string())
 
     if "--saving" in sys.argv:
         print("\nSaving-rate checks (amendment 2026-11-22), main sample")
