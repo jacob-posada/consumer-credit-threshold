@@ -304,6 +304,627 @@
   },
   "retrieved_at": {
     "fred": "2026-11-22T18:28:27+00:00",
-    "nyfed": "2026-11-22T18:28:36+00:00"
+    "nyfed": "2026-11-22T18:28:36+00:00",
+    "states": "2026-11-29T22:20:25+00:00"
+  },
+  "states": {
+    "AKPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "fb04f8d1cd88d1cca6d75dc46e5f4e95d783c78ca71e35bc53fdbdc0262fa4eb"
+    },
+    "AKPCPI": {
+      "first_obs": "1950-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 76,
+      "sha256": "ea2a3ea21378bd8ebf5558c9c1a85f7dac20d4bfacc13f6a0114f26a0738fb85"
+    },
+    "ALPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "c71423ebaa68dbebd1b137c3eb49e5ec833bd887a5dde49acab3b6c33fe35185"
+    },
+    "ALPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "04539e7ceb5fbde667fd7d3678bcfae485d0a4aae597a02fae3178c0a88c6009"
+    },
+    "ARPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "5f77f1e7dfc5356e694d59bc718fb1238b9c6a87da8ae175ee1caec0861beb72"
+    },
+    "ARPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "cfbfb282e46dc0fcf8c88437016e49bbc431f62d07d0b7076c7459513fecfb2f"
+    },
+    "AZPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "fe065197c2d995bbcde107110c76bb85109ec4a986d6b921219efc04cd39d405"
+    },
+    "AZPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "100b5ef3abca7d60ff791da5a88951430ba6ef9bfc2adf0f6f1761e70c84a0da"
+    },
+    "CAPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "eaa4727bbd1b962daafd614060b3463673134ab823856cc29acffb0855633ef0"
+    },
+    "CAPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "c4d0b90e6eb58a6a9ff7b18e2dc4e687eb4da93c0063e19e4114472cd40f8387"
+    },
+    "COPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "8a48b54abc16228a0e1b370a757523afd1c18350200d3acbba36ebffb625ecc9"
+    },
+    "COPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "52704cd92c2f08dfbb98a7cd40484af2db7352af2178aca076d715e199775807"
+    },
+    "CTPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "d3081fcdaca675d5f245c8361309a83aa97835552ac6d77025eb249914eceffb"
+    },
+    "CTPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "83979c3b864e36a4902ee5a4c0c9b29caf668a338d8404273066d1205ce28f6b"
+    },
+    "DCPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "92933d37859a20f0729c2d95f216b4005ce25e1ee8054637a9bfa57b32d0dfe7"
+    },
+    "DCPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "ba6e69e0fc64ce4c0c22e60bbbbd13e7e44d02f8607a1975594e1512347303dd"
+    },
+    "DEPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "d4c82095d939a41ab57199f46b980dde42a21338fc9a6643381f2b8aa1055134"
+    },
+    "DEPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "9f557649c459fffa6ac7b761433f75c9ecc658efd58d77725ff1726bc165cd15"
+    },
+    "FLPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "4c46b1b54ba61943ecfd1682d2d0294040b154a74b6a7681757cbcd7cd859ffc"
+    },
+    "FLPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "f084139a57c68c4dc6e6d9291dda497b0cbe34e313def630125a515e919521ec"
+    },
+    "GAPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "51d0770f4dd07d516f65d1c4c53c808dea63e224e5ce2dd804274424afb8c5da"
+    },
+    "GAPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "9e32b08931d187d59d077dff1ab2339f9b10b6c4c7c790c5bdc3853adb6c9a28"
+    },
+    "HIPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "893903f0222205b3c74cc35b8080388ea071d984462dac83b92b70cf7401882d"
+    },
+    "HIPCPI": {
+      "first_obs": "1950-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 76,
+      "sha256": "9411faf5ef46ede8a81e9179e63bed0220e5766a46f8280860aa72a4c80a1020"
+    },
+    "IAPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "8beef3f8da4402d81b8d5c1f3d002fb6bd33b5e738c93b7b9b36afcc2242d72c"
+    },
+    "IAPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "c3651ecf063aec4fbfeaf910abbaac677136afd54c9cb3bfa8e6c3caf231fd7f"
+    },
+    "IDPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "065504de1b69d1033a09ab957122fb83c7631b12f68c8daaf20058e741f3e92f"
+    },
+    "IDPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "014b88442392d6e0b66e542b7f9c2841f4d9b0cfedeceb1c1c6c6ae53c4d585d"
+    },
+    "ILPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "52e911e410af8603c787b340eac44c5ecc1710c05f641bb485ac409177d946c2"
+    },
+    "ILPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "ce41ffed513b5a27bf4e5f158433391475323e9aba7b973e056dec91d7d071ef"
+    },
+    "INPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "fe8c14a7f4bf7465188c9d5ce5be76963903f17cef4949e9219efd024311d125"
+    },
+    "INPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "2878e2c0ad54d01135b006bd12e3c7bc726f8a79d02191aed6232c426ac8c2e5"
+    },
+    "KSPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "2224b36cb932bbc2b5b20f901a18e1705085165e8a295908363284a7778cc089"
+    },
+    "KSPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "891a3adb38b4fbeefc7dec77157d3fb8f1130a7f08a2b629b50be5e9c9d86f49"
+    },
+    "KYPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "ed6ddb9c124b7432c7f66b37c719cbddf039a8ae8efa272e917b2621d7ac53b2"
+    },
+    "KYPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "02cf44bf3636ad2e0c884149363b4d78ce434b1bb80ef1a7fe24eb82360af5c1"
+    },
+    "LAPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "4c0f453ca232825915d4790959cdd174ff90df2d38cbfb727d57ac07dcfa12e2"
+    },
+    "LAPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "ef37f2b0a9463dfff41f740db7ec6f4bcc988a576a3b7a1f07f6627f454a282c"
+    },
+    "MAPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "76bfe38617e7f63f89cf6ec61405e5e28117d5aca82d673fabc31182f29c09f1"
+    },
+    "MAPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "39bb295e2af4bb3c79f57e67e64980655fb3588216b9b4f41c164d7d10ff9182"
+    },
+    "MDPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "466daab7890f29171b87ad35c0a488217e971bd08d88376d79fe9d1c653f3d90"
+    },
+    "MDPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "b1e75828b3ea60ef9a7f5df61c41c537a99d6edfbbaf39c29b11a7d655927854"
+    },
+    "MEPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "4a1e67bab9a129f086bd72cc7d78c6413334af8f56c4a0ad395187d39eaae8d6"
+    },
+    "MEPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "2b5044fa357f2dac67c6a6db8609d303439cb0ccfa2216e89d4e3699814e0a16"
+    },
+    "MIPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "9f0d2576c1f9a76b85718bbaa8bf7b35a01bb18101c63adb4090ee52b9a79f9b"
+    },
+    "MIPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "22b95662c45a39b80942e1cd689555d995efa9cfc661af437e40d291021b7b5b"
+    },
+    "MNPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "c50202d03d46e48580d92a6e2d2b60776a9bd72e69bd223490b633e836e3753a"
+    },
+    "MNPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "3168f0ceff58335783e39b7b2d10afd9a82beb622321e2ac1bdf76593fbac4d0"
+    },
+    "MOPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "06184a607d2372d7d533f29fcc189a2793cae7402169346f35245bcd0a13366d"
+    },
+    "MOPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "6b5a9b201f8fdb26f8b21416d0483426ce1bd275539a72a445e79627fd6b9ac4"
+    },
+    "MSPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "7959d7269be01a956ca781f8dd1a5f2d8c20fbbd3479e11beb78bb706493a7d8"
+    },
+    "MSPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "e58071de42e2b6598a86004482ca118929f5dac7f88128d77696c3c4def62579"
+    },
+    "MTPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "3288a073fb8b458cb3b2f4c94075f7b1eb56a10d340aa3e963f95b7d77b48495"
+    },
+    "MTPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "eb43910b83b19f374129a4ae2811796adcb4ba327110ec349c7b8ab5c22c7eab"
+    },
+    "NCPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "659f2051becdf1dd7ec5889296d398380cf681a4d65c1e33d59e6dac35fb98d2"
+    },
+    "NCPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "25b5ff2acc917e16a1f5bd6139e73034939a2d2f4c92c951ce1632e59c36b7a4"
+    },
+    "NDPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "2ca79f3fa519ef888bb1ca7880c52999ef93b02c1c23497ceb1c59a190efc0e1"
+    },
+    "NDPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "398e6d168bad70225f02ca8f31d49e836d49f31837b18eb9f8c3dd6e35aeb489"
+    },
+    "NEPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "8e38c928a5844732302cd0f3aad6cead1be0677160b1986dc8879573d3bfc61f"
+    },
+    "NEPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "656eabfeaebd5afc437cd61fdf942dfe5fc8e736b25d9c5634e45f12d7d3f494"
+    },
+    "NHPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "e4f35f67f232846a0036fe9c4310457502104a93a7ba06ed7427849a8b083537"
+    },
+    "NHPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "2006a4a04cce34a9f1bcee81697fbb85788841a2bc7ec12e5456d4a49cd6b2dc"
+    },
+    "NJPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "7f4349b6505c2426ce8232be6b79c25d88a293d0ffe765fee23be25730ca06c4"
+    },
+    "NJPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "d9b61d848dc3c6491563ffc60149176472f8776b7607c43a988ed2e4668abfd8"
+    },
+    "NMPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "66dd31f6fce026542122715a525a20cee2633718a4405dc960cd0da52b11a506"
+    },
+    "NMPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "b0f4b188532108d1903441069af989be83b28036b45fb634bb97a65e401e2847"
+    },
+    "NVPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "c4a733be2eabe74c38966f3cf86a64eed697ccbb84c53fb612b6f31380f022e6"
+    },
+    "NVPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "32571eaa7cd2f6dc52f626141f459801221a4b576a9e34a11a9790e0260dafd9"
+    },
+    "NYPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "495079d963111d51e7036fd0ecc20b1bfe6f56957f9419468e0d18018057ae7c"
+    },
+    "NYPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "f5a2004c9b5bb7e76075da596a6ce8bc592c58b43255ef19ce6493be2a233fda"
+    },
+    "OHPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "0b6f3f25532e2d92e540f2bfd090ef5262b9dd5ec6e64417abcfac8a9b528a8e"
+    },
+    "OHPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "92e4252582323b1eb77aace22fd230fa0de69ab7fa5ef183e4ee6b2e8e2dd2c1"
+    },
+    "OKPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "27b63b3c11c87719da93269cfd83d989e88ce19efdc1289e87f7affc2ba39be0"
+    },
+    "OKPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "b996a09031428517d8d5d29d1dd2e3fd89757b0573fd8770c51d2c68c4bbf4b5"
+    },
+    "ORPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "4069f8dd63fea0190246d470c2e5838418e03cedf8a0e79ad4bc71ff610862c9"
+    },
+    "ORPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "c727887fd7b5895ed92941c82d76925bca77e6b3e78c162bc861dadd37deb134"
+    },
+    "PAPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "cf0f030275ea315116539ca9bfde627609dba717116d30e661ff43c6c5be8eec"
+    },
+    "PAPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "28e6df3f9eb9773dbed8f4768227878e8d77f6680647cff0a0b75a3d0ab2f232"
+    },
+    "RIPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "7204240f267cecc7c5f1feabc6e5411df03f1f38acb2f8692c52bf83057edc8d"
+    },
+    "RIPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "72d76ef3d2e71ed0dafac6c9a3eb46ed7e213af32ee56e242ce1c5652e8a4f36"
+    },
+    "SCPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "3a079b1a78407a9d650a172769f5216194ce26c2dc5d28968ffb812a85e445f7"
+    },
+    "SCPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "0e51418cfb1216a52bef9d25a9d64c866e350bf638a1d5e2d528a5d6bca1c9df"
+    },
+    "SDPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "e55091a2dffeffd88aba94e1d0bf6c975ad5cc6b81ab591d4b2d894f27732640"
+    },
+    "SDPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "3e8d38aebd935b4dd3bdabdd2ac70655777784869e5dbfad144e7581e26c1eca"
+    },
+    "TNPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "95458e386795172ed02dcdb4383c3a95d28a89a7516dde4deba88d6ffebcbcde"
+    },
+    "TNPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "4a626740f430bd3135de495a031ac44925e8a8c653eb15a9c14b8f212f42ade2"
+    },
+    "TXPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "aeb6c10969d1819381e86e1b77762086a9c36fefb7cacb2d87e7e7d56e4367f8"
+    },
+    "TXPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "a6ac1e1bcb28a64f69d68deaffab1d8b23660075dc6fcf3f5f6d1aa3396a26d7"
+    },
+    "UTPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "a902b6b979a58534b28fb0af13948aec473b7d5fd2293e1cef23383e62c817f2"
+    },
+    "UTPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "d18a7166c4af33dae060003df98db926933396061bf34778205100d49d036356"
+    },
+    "VAPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "6bc9164cdc08dd4b8c3bdb1dcdf78897054ca773dbe700db5e7455f5ff5c2d9a"
+    },
+    "VAPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "0f29647bd08d5c9c6b3ff2c712aa8eb5841f252958ded2bca99f119b19f4734a"
+    },
+    "VTPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "6174587518a72d38db42adf8f302d5748d932da3f985af3229605b0d0080e3c0"
+    },
+    "VTPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "00ef3e05213f02f12f5315f8cb5b7489696af69866d3a33b48742b2fae4acb86"
+    },
+    "WAPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "6fd1308a49620772438d4bb1ff4e7258cdac4f07e190bae503c1e2a9a90266ba"
+    },
+    "WAPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "afb8fb1e05fbd2932f0cdbb56aff6dd69f1a27621fa0465d842840c5b62c8b9b"
+    },
+    "WIPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "b56381b989173f904d17f66f4db85f1c310ae3596fba9c0d21d30b0add7be64b"
+    },
+    "WIPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "a8b518b3400e3a446f02baa9613e6628cfb7844e118068c39788f401f67ec06a"
+    },
+    "WVPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "cd1fb89f8985c869529204b1a488d3695c1b44b69fc3c1d045059a18d326d6bc"
+    },
+    "WVPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "432bffe49e4824ded094032c65bddaa462a63a3379e5536b9fc6ee0a7d1482ce"
+    },
+    "WYPCEPC": {
+      "first_obs": "1997-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 29,
+      "sha256": "ebe4004c88cd6e70e8f46078fd840cebb7c914d4076a278350775432680de60e"
+    },
+    "WYPCPI": {
+      "first_obs": "1929-01-01",
+      "last_obs": "2025-01-01",
+      "n_obs": 97,
+      "sha256": "2dfb0a96cece6ac7f05a6846a914a6c760155844838bbcd6a7bc2ec26911f355"
+    },
+    "nyfed_annual": {
+      "bytes": 171511,
+      "file": "area_report_by_year.xlsx",
+      "sha256": "10dbcbeee92e7c9acb7d7a37dd90d0cb26dd4b7a01b7e6f3ba2253e03275cfca",
+      "url": "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/area_report_by_year.xlsx"
+    }
   }
 }

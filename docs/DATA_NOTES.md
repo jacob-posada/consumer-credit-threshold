@@ -162,3 +162,5 @@ ADF test rejects and KPSS does not (5%), a unit root if the reverse, ambiguous o
 - **Not used:** the Fed Board's state debt-to-income file (Enhanced Financial Accounts). It is
   quarterly for all states, but reports only which of ten ranges each state falls in, too coarse
   for a threshold.
+- **House prices (post-hoc check):** FHFA all-transactions house price index by state (`{ST}STHPI`,
+  quarterly); the fourth-quarter value is used to match the NY Fed's fourth-quarter snapshot.

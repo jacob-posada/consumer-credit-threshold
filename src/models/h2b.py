@@ -78,6 +78,36 @@ def state_panel(df: pd.DataFrame, reps: int | None = None) -> dict:
     return res
 
 
+POSTHOC_NOTE = ("Checks run after the main result was seen (2026-11-29). They are not pre-registered and "
+                "cannot change the verdict; they show whether the result leans on the crisis, particular states, "
+                "same-year timing or house prices.")
+
+
+def posthoc(df: pd.DataFrame) -> pd.DataFrame:
+    """The delinquency interaction under each post-hoc check."""
+    y, controls = EQUATIONS["delinquency"]
+    df = df.copy()
+    df["d_dq_next"] = df.groupby(level="state")["d_dq"].shift(-1)
+    years = df.index.get_level_values("year")
+    st = df.index.get_level_values("state")
+    cases = {
+        "main result": (df, y, controls),
+        "without 2007-2012": (df[(years < 2007) | (years > 2012)], y, controls),
+        "without CA, NV, AZ, FL": (df[~st.isin(["CA", "NV", "AZ", "FL"])], y, controls),
+        "without HI, UT": (df[~st.isin(["HI", "UT"])], y, controls),
+        "next year's delinquency": (df, "d_dq_next", controls),
+    }
+    if "house_price_growth" in df:
+        df["credit_x_house_prices"] = df["credit_growth"] * (df["house_price_growth"] - df["house_price_growth"].mean())
+        cases["controlling for house price growth"] = (df, y, controls + ["house_price_growth"])
+        cases["... and credit x house price growth"] = (df, y, controls + ["house_price_growth", "credit_x_house_prices"])
+    rows = []
+    for name, (d, yy, c) in cases.items():
+        r = pm.interaction(d, yy, "credit_growth", "burden_L1", c)
+        rows.append({"check": name, "interaction": r["coef_g_x_q"], "p": r["p_g_x_q"], "n": r["n"]})
+    return pd.DataFrame(rows).set_index("check")
+
+
 def verdict(r: dict, outcome: str) -> str:
     sign = EXPECTED[outcome]
     i, t = r["interaction"], r["threshold"]
@@ -125,6 +155,14 @@ def main() -> int:
             rows.append({"outcome": name, **{f"interaction_{k}": val for k, val in i.items()},
                          **{f"threshold_{k}": val for k, val in t.items()}, "verdict": v})
         pd.DataFrame(rows).to_csv(PATHS["tables"] / "h2b_state_panel.csv", index=False)
+        ph = posthoc(df)
+        ph.to_csv(PATHS["tables"] / "h2b_posthoc.csv")
+        print("\n  " + POSTHOC_NOTE)
+        print("  Delinquency: credit x burden interaction under each check")
+        print(ph.round(4).to_string())
+        if "house_price_growth" not in df:
+            print("  (House-price checks skipped: run `python -m src.fetch --source states --only house_prices` "
+                  "and `python -m src.clean.states` first.)")
         print(f"\nWritten: {PATHS['tables'] / 'h2b_state_panel.csv'} and h2b_national_*.csv")
     return 0
 

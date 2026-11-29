@@ -49,7 +49,10 @@ def long(df: pd.DataFrame, name: str) -> pd.Series:
 
 
 def read_fred_annual(path: Path) -> pd.Series:
+    """Annual values by year; a quarterly series contributes its fourth-quarter value (matching the NY Fed's Q4 snapshot)."""
     df = pd.read_csv(path, parse_dates=["date"])
+    if df["date"].dt.month.nunique() > 1:
+        df = df[df["date"].dt.month == 10]
     return pd.Series(df["value"].values, index=df["date"].dt.year)
 
 
@@ -65,10 +68,13 @@ def build(raw: Path | None = None) -> pd.DataFrame:
     for kind, tmpl in cfg["fred_templates"].items():
         vals = {}
         for st in codes:
-            s = read_fred_annual(raw / "fred" / f"{tmpl['id'].format(st=st)}.csv")
+            path = raw / "fred" / f"{tmpl['id'].format(st=st)}.csv"
+            if not path.exists():   # optional series (house prices) not yet fetched
+                continue
+            s = read_fred_annual(path)
             for y, v in s.items():
                 vals[(st, int(y))] = v
-        panel[kind] = pd.Series(vals)
+        panel[kind] = pd.Series(vals, dtype=float)
     panel.index.names = ["state", "year"]
     panel = panel.sort_index()
     panel = panel[panel.index.get_level_values("year").isin(YEARS)]
@@ -82,6 +88,9 @@ def build(raw: Path | None = None) -> pd.DataFrame:
     panel["dq_ex_student"] = (dq * w.values).sum(axis=1) / w.sum(axis=1)
     panel["spending_growth"] = g(panel["spending"])
     panel["income_growth"] = g(panel["income"])
+    # house price growth: FHFA index, fourth quarter to fourth quarter (post-hoc check, 2026-11-29)
+    if "house_prices" in panel and panel["house_prices"].notna().any():
+        panel["house_price_growth"] = g(panel["house_prices"])
     return panel
 
 

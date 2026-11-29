@@ -237,3 +237,15 @@ amendments:
       in the same year. States are also groups, which is the thesis's claim that aggregates hide
       what happens underneath. Debt-to-income replaces the debt-service ratio because no state
       debt-service ratio is published.
+  - date: 2026-11-29
+    added_before_running: false    # recorded after the H2b result was seen
+    change: record post-hoc robustness checks for the H2b state-panel delinquency result
+    detail: >
+      Not pre-registered and cannot change the H2b verdict. The credit x burden interaction in the
+      delinquency equation re-estimated (1) without 2007-2012, (2) without CA, NV, AZ and FL, (3)
+      without HI and UT, (4) with next year's change in delinquency as the outcome, (5) controlling for
+      state house price growth (FHFA all-transactions index, fourth quarter to fourth quarter), and
+      (6) adding credit growth x house price growth. Reported in a table labelled as post-hoc.
+    reason: >
+      The obvious threats to the main result: the crisis, the housing-boom states, the states most
+      often above the threshold, same-year timing, and house prices driving both debt and delinquency.

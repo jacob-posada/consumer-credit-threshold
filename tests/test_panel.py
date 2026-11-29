@@ -116,3 +116,12 @@ def test_h2b_verdict_rule():
     assert h2b.verdict({"interaction": {"p_g_x_q": 0.03, "coef_g_x_q": 0.5}, "threshold": none_t}, "delinquency").startswith("refuted: no")
     assert "threshold" in h2b.verdict({"interaction": {"p_g_x_q": 0.5, "coef_g_x_q": 0.5},
                                        "threshold": {"p_value": 0.01, "difference": 0.2}}, "delinquency")
+
+
+def test_quarterly_fred_series_contribute_their_fourth_quarter(tmp_path):
+    from src.clean.states import read_fred_annual
+
+    dates = [f"{y}-{m:02d}-01" for y in (2020, 2021) for m in (1, 4, 7, 10)]
+    pd.DataFrame({"date": dates, "value": range(8)}).to_csv(tmp_path / "x.csv", index=False)
+    s = read_fred_annual(tmp_path / "x.csv")
+    assert s.to_dict() == {2020: 3, 2021: 7}

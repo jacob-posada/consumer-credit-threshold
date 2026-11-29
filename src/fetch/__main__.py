@@ -14,7 +14,7 @@ from src.fetch import fred, nyfed, states
 def main() -> int:
     parser = argparse.ArgumentParser(description="Download raw data and record the vintage.")
     parser.add_argument("--source", choices=["fred", "nyfed", "states", "all"], default="all")
-    parser.add_argument("--only", nargs="+", metavar="ID", help="fetch only these FRED series")
+    parser.add_argument("--only", nargs="+", metavar="ID", help="fetch only these FRED series (with --source states: only these kinds, e.g. house_prices)")
     parser.add_argument(
         "--update-sources",
         action="store_true",
@@ -32,7 +32,7 @@ def main() -> int:
     if args.source in ("states", "all"):
         if args.source == "all":
             print()
-        problems += states.run(fred_api_key())
+        problems += states.run(fred_api_key(), only=args.only)
     return 1 if problems else 0
 
 

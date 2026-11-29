@@ -69,3 +69,4 @@ states:
   fred_templates:   # annual BEA series on FRED, one per state
     income: {id: "{st}PCPI", name: Per capita personal income, units: dollars}
     spending: {id: "{st}PCEPC", name: Per capita personal consumption expenditures, units: dollars}
+    house_prices: {id: "{st}STHPI", name: FHFA all-transactions house price index (quarterly; Q4 used), units: index 1980Q1=100, freq: Q}
