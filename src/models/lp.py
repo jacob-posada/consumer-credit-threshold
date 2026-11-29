@@ -116,3 +116,64 @@ def project(
         row["p"] = float(2 * (1 - stats.t.cdf(abs(b / s), dof))) if s > 0 else np.nan
         rows.append(row)
     return pd.DataFrame(rows).set_index("h")
+
+
+def project_state(
+    outcome_log: pd.Series,
+    shock: pd.Series,
+    state: pd.Series,
+    contemporaneous: pd.DataFrame,
+    system: pd.DataFrame,
+    horizons: int = 20,
+    lags: int = 4,
+    augment: bool = True,
+    flag: pd.Series | None = None,
+    bands: tuple[float, ...] = (0.68, 0.90),
+) -> pd.DataFrame:
+    """State-dependent local projections: the response in state 1 (state == 1), in state 0, and the difference.
+
+    The shock enters twice, interacted with the state and with its complement, and the state itself
+    enters as a control. `state` must be known before the shock (use a lagged variable). Responses are
+    per one-sd shock, scaled as in `project`. Standard errors are HC1.
+    """
+    n_lags = lags + (1 if augment else 0)
+    lag_block = lagged(system, n_lags)
+    ctrl_cols = list(contemporaneous.columns) + list(lag_block.columns)
+    sc = pd.concat([shock.rename("shock"), contemporaneous, lag_block], axis=1).dropna()
+    _, rx, _ = ols(sc["shock"].values, np.column_stack([np.ones(len(sc)), sc[ctrl_cols].values]))
+    sigma = float(rx.std(ddof=len(ctrl_cols) + 1))
+
+    base = pd.concat([
+        (shock * state).rename("shock_s1"), (shock * (1 - state)).rename("shock_s0"),
+        state.rename("state"), contemporaneous, lag_block], axis=1)
+    rows = []
+    for h in range(horizons + 1):
+        dep = (outcome_log.shift(-h) - outcome_log.shift(1)).rename("dep")
+        parts = [dep, base]
+        if flag is not None:
+            parts.append(window_flag(flag, h).rename("flag"))
+        data = pd.concat(parts, axis=1).dropna()
+        regs = data.drop(columns="dep")
+        if "flag" in regs and regs["flag"].nunique() < 2:
+            regs = regs.drop(columns="flag")
+        X = np.column_stack([np.ones(len(regs)), regs.values])
+        y = data["dep"].values
+        beta, resid, xtx_inv = ols(y, X)
+        cov = hc1_cov(X, resid, xtx_inv)
+        i1 = list(regs.columns).index("shock_s1") + 1
+        i0 = list(regs.columns).index("shock_s0") + 1
+        contrast = np.zeros(X.shape[1]); contrast[i1], contrast[i0] = 1.0, -1.0
+        b1, b0 = beta[i1] * sigma, beta[i0] * sigma
+        s1, s0 = np.sqrt(cov[i1, i1]) * sigma, np.sqrt(cov[i0, i0]) * sigma
+        d = float(contrast @ beta) * sigma
+        sd = float(np.sqrt(contrast @ cov @ contrast)) * sigma
+        dof = max(len(y) - X.shape[1], 1)
+        row = {"h": h, "response_state1": b1, "se_state1": s1, "response_state0": b0, "se_state0": s0,
+               "difference": d, "se_difference": sd, "n": len(y), "k": X.shape[1],
+               "n_state1": int((data["state"] == 1).sum()), "n_state0": int((data["state"] == 0).sum())}
+        row["p_difference"] = float(2 * (1 - stats.t.cdf(abs(d / sd), dof))) if sd > 0 else np.nan
+        for level in bands:
+            crit, pct = stats.t.ppf(0.5 + level / 2, dof), int(round(level * 100))
+            row[f"lo{pct}_difference"], row[f"hi{pct}_difference"] = d - crit * sd, d + crit * sd
+        rows.append(row)
+    return pd.DataFrame(rows).set_index("h")

@@ -96,8 +96,10 @@ def credit_vs_spending(panel: pd.DataFrame, out: Path) -> pd.DataFrame:
     data["TDSP_lag1"] = data["TDSP"].shift(1)
     data = data.dropna(subset=["credit_growth", "spending_growth", "TDSP_lag1"])
     data = data[data["pandemic"] == 0]
-    cuts = data["TDSP_lag1"].quantile([1 / 3, 2 / 3]).to_numpy()
-    data["burden"] = pd.cut(data["TDSP_lag1"], [-np.inf, *cuts, np.inf], labels=["low", "middle", "high"])
+    # Rank-based terciles: groups differ in size by at most one, whatever the ties or rounding.
+    data["burden"] = pd.qcut(data["TDSP_lag1"].rank(method="first"), 3, labels=["low", "middle", "high"])
+    cuts = np.array([data.loc[data["burden"] == "low", "TDSP_lag1"].max(),
+                     data.loc[data["burden"] == "middle", "TDSP_lag1"].max()])
     labels = {"low": f"Low burden (under {cuts[0]:.1f}%)", "middle": f"Middle ({cuts[0]:.1f}-{cuts[1]:.1f}%)",
               "high": f"High burden (over {cuts[1]:.1f}%)"}
 

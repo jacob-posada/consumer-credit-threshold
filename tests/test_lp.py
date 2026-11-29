@@ -89,3 +89,46 @@ def test_system_without_burden_drops_only_that_column():
     full, short = h1.build_system(panel), h1.build_system(panel, burden=False)
     assert "burden" in full and "burden" not in short
     assert list(short.columns) == [c for c in full.columns if c != "burden"]
+
+
+def _frame(lo95, hi95):
+    h = pd.RangeIndex(0, len(lo95), name="h")
+    return pd.DataFrame({"lo95": lo95, "hi95": hi95, "response": 0.0}, index=h)
+
+
+def test_kill_condition_needs_no_significant_horizon_in_both_models():
+    from src.models import h1
+
+    quiet = _frame([0, -1, -1, -1], [0, 1, 1, 1])
+    loud = _frame([0, 0.1, -1, -1], [0, 1, 1, 1])
+    assert h1.kill_condition_met(quiet, quiet)["kill_condition_met"] is True
+    assert h1.kill_condition_met(loud, quiet)["kill_condition_met"] is False
+    assert h1.kill_condition_met(quiet, loud)["lp_significant_horizons"] == []
+
+
+def test_state_dependent_projection_finds_effect_only_in_its_state():
+    """Credit moves spending one quarter later only when state == 1."""
+    rng = np.random.default_rng(5)
+    n = 4000
+    idx = pd.period_range("1000Q1", periods=n, freq="Q")
+    e = rng.normal(size=n)
+    state = (rng.random(n) < 0.5).astype(float)
+    g = rng.normal(scale=0.5, size=n)
+    g[1:] += 0.5 * e[:-1] * state[:-1]
+    out = pd.Series(np.cumsum(g), index=idx)
+    system = pd.DataFrame({"spending_growth": g, "credit_growth": e}, index=idx)
+    res = lp.project_state(out, system["credit_growth"], pd.Series(state, index=idx),
+                           system[["spending_growth"]], system, horizons=3, lags=2)
+    assert res.loc[2, "response_state1"] == pytest.approx(0.5, abs=0.1)
+    assert res.loc[2, "response_state0"] == pytest.approx(0.0, abs=0.1)
+    assert res.loc[2, "p_difference"] < 0.01
+
+
+def test_saving_rate_is_ordered_after_income_and_before_prices():
+    from src.models import h1
+
+    idx = pd.period_range("2000Q1", periods=8, freq="Q")
+    panel = pd.DataFrame({c: np.linspace(1, 2, 8) for c in
+                          ["UNRATE", "DSPIC96", "PCEPI", "PCECC96", "real_REVOLSL", "TDSP", "FEDFUNDS", "PSAVERT"]}, index=idx)
+    cols = list(h1.build_system(panel, saving=True).columns)
+    assert cols.index("income_growth") + 1 == cols.index("saving_rate") < cols.index("inflation")

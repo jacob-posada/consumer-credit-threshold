@@ -125,6 +125,7 @@ robustness:
   - 10 and 20 percent trimming
   - split the sample at 2015 and compare responses across the halves
   - H1 long sample, 1970Q1 on, without the debt-service ratio (amendment 2026-11-22)
+  - H1 with the personal saving rate in the system (amendment 2026-11-22)
   - H3 lead-lag and Granger tests on levels instead of first differences
   - threshold on the detrended burden and with the crisis quarters dropped (pre-registered under threshold.identification)
 
@@ -143,3 +144,21 @@ amendments:
       gave bands too wide to read. A longer sample is the remedy that does not change the main
       specification. The main result stays the frozen one; this is reported next to it, and a
       disagreement between the two is reported, not resolved.
+  - date: 2026-11-22
+    added_before_running: true     # written before any saving-rate estimate was produced
+    change: add two saving-rate analyses, both secondary to the frozen H1
+    detail: >
+      (1) Robustness: add the personal saving rate (PSAVERT, level) to the H1 system, ordered after
+      income and before prices and spending. In the local projections it enters with lags only, since
+      it is built from income and spending; in the VAR it is the third variable. Same lags, horizons,
+      bands, pandemic indicator and kill condition. (2) Exploratory mechanism test: households run down
+      saving before they lean on credit, so credit may support spending more when the cushion is thin.
+      State = saving rate in the previous quarter below its median over the non-pandemic quarters.
+      Local projections with the credit shock interacted with the state and its complement; report the
+      response in each state and the difference with its p-value at every horizon, reading the
+      difference at quarters 1-4 and 20. One rule, fixed here, not tuned.
+    reason: >
+      The saving rate was named as a control in the brief but left out of the frozen system, and the
+      sequence "saving falls, then credit rises" is a direct form of the thesis. Neither analysis can
+      change the H1 verdict: (1) is a robustness check and (2) is labelled exploratory, with no kill
+      condition, and is reported whatever it shows.

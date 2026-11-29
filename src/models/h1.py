@@ -17,14 +17,14 @@ import numpy as np
 import pandas as pd
 
 from src.config import PATHS, spec
-from src.models import lp
+from src.models import lp, var
 
 
-def build_system(panel: pd.DataFrame) -> pd.DataFrame:
-    """The seven system variables, in the spec's order, in model form."""
+def build_system(panel: pd.DataFrame, burden: bool = True, saving: bool = False) -> pd.DataFrame:
+    """The system variables, in the spec's order, in model form (burden=False drops the debt-service ratio)."""
     v = spec()["variables"]
     dlog = lambda s: 100 * np.log(s).diff()
-    return pd.DataFrame({
+    system = pd.DataFrame({
         "unemployment": panel["UNRATE"],
         "income_growth": dlog(panel["DSPIC96"]),
         "inflation": dlog(panel["PCEPI"]),
@@ -33,11 +33,16 @@ def build_system(panel: pd.DataFrame) -> pd.DataFrame:
         "burden": panel[v["burden"]],
         "policy_rate": panel["FEDFUNDS"],
     })
+    system = system if burden else system.drop(columns="burden")
+    if saving:  # amendment 2026-11-22: saving rate ordered after income, before prices and spending
+        system.insert(list(system.columns).index("income_growth") + 1, "saving_rate", panel["PSAVERT"])
+    return system
 
 
-def run_lp(panel: pd.DataFrame, lags: int | None = None, se: str = "hc1", drop_pandemic: bool = False) -> pd.DataFrame:
+def run_lp(panel: pd.DataFrame, lags: int | None = None, se: str = "hc1", drop_pandemic: bool = False,
+           burden: bool = True, saving: bool = False) -> pd.DataFrame:
     cfg = spec()["local_projections"]
-    system = build_system(panel)
+    system = build_system(panel, burden, saving)
     outcome = 100 * np.log(panel[spec()["variables"]["spending"]])
     flag = panel["pandemic"]
     if drop_pandemic:
@@ -54,26 +59,26 @@ def run_lp(panel: pd.DataFrame, lags: int | None = None, se: str = "hc1", drop_p
         lags=lags or cfg["lags"],
         flag=flag,
         se=se,
-        bands=tuple(cfg["bands"]),
+        bands=tuple(cfg["bands"]) + (1 - spec()["inference"]["alpha"],),
     )
 
 
 def summarize(res: pd.DataFrame) -> dict:
-    """What the spec asks H1 to report, defined before reading the results where possible.
+    """What the spec asks H1 to report. "Significant" means the 95% band (alpha = 0.05 in the spec) excludes zero.
 
-    Support needs a positive response whose 90% band excludes zero in quarters 1-4. The support
-    ends at the first later horizon whose 90% band includes zero. The headline is the 20-quarter
-    cumulative response with its bands. (A draft that took the global maximum over all horizons as
-    the "peak" was dropped: in a thin sample it picks up noise.)
+    Support needs a positive significant response in quarters 1-4. Support ends at the first later
+    horizon whose band includes zero. The headline is the 20-quarter cumulative response with its bands.
+    (A draft that took the global maximum over all horizons as the "peak" was dropped: in a thin sample
+    it picks up noise. An earlier draft also used the 90% band as the test; the spec's level is 5%.)
     """
     lo, hi = spec()["local_projections"]["support_horizons"]
     early = res.loc[lo:hi]
-    sig_early = early[early["lo90"] > 0]
+    sig_early = early[early["lo95"] > 0]
     first = int(sig_early.index[0]) if len(sig_early) else None
     ends = None
     if first is not None:
         later = res.loc[first + 1:]
-        lost = later[later["lo90"] <= 0]
+        lost = later[later["lo95"] <= 0]
         ends = int(lost.index[0]) if len(lost) else None
     h_last = int(res.index.max())
     return {
@@ -85,6 +90,90 @@ def summarize(res: pd.DataFrame) -> dict:
         "net_effect_20q_90band": (float(res.loc[h_last, "lo90"]), float(res.loc[h_last, "hi90"])),
         "net_effect_20q_68band": (float(res.loc[h_last, "lo68"]), float(res.loc[h_last, "hi68"])),
     }
+
+
+def significant_horizons(res: pd.DataFrame) -> list[int]:
+    """Horizons 1..H where the 95% band excludes zero (h=0 is zero by construction)."""
+    r = res.loc[1:]
+    return [int(h) for h in r.index[(r["lo95"] > 0) | (r["hi95"] < 0)]]
+
+
+def kill_condition_met(lp_res: pd.DataFrame, var_res: pd.DataFrame) -> dict:
+    """Spec: H1 is refuted if there is no significant response at any horizon in both LP and VAR."""
+    a, b = significant_horizons(lp_res), significant_horizons(var_res)
+    return {"kill_condition_met": not a and not b, "lp_significant_horizons": a, "var_significant_horizons": b}
+
+
+def run_var(panel: pd.DataFrame, lags: int | None = None, reps: int | None = None, burden: bool = True,
+            saving: bool = False) -> dict:
+    """Least-squares VAR in the spec's ordering: stability, credit-shock response of spending, variance shares."""
+    cfg = spec()["var"]
+    p = lags or cfg["lags"]
+    reps = reps if reps is not None else spec()["threshold"]["bootstrap_reps"]
+    horizons = spec()["local_projections"]["horizons"]
+    system = build_system(panel, burden, saving)
+    exog = panel[["pandemic"]].astype(float)
+    model = var.fit(system, p, exog)
+    cols = model["columns"]
+    spend, credit = cols.index("spending_growth"), cols.index("credit_growth")
+
+    theta = var.irf(model["A"], model["sigma"], horizons)
+    point = np.cumsum(theta[:, spend, credit])
+    draws = var.bootstrap_irf(model, system, exog, horizons, spend, credit, cumulative=True, reps=reps)
+    out = pd.DataFrame({"response": point}, index=pd.RangeIndex(horizons + 1, name="h"))
+    for level in tuple(spec()["local_projections"]["bands"]) + (1 - spec()["inference"]["alpha"],):
+        pct = int(round(level * 100))
+        out[f"lo{pct}"] = np.nanquantile(draws, 0.5 - level / 2, axis=0)
+        out[f"hi{pct}"] = np.nanquantile(draws, 0.5 + level / 2, axis=0)
+    shares = var.fevd(model["A"], model["sigma"], horizons)[:, spend, :]
+    fevd = pd.DataFrame(shares, columns=cols, index=pd.RangeIndex(horizons + 1, name="h")).loc[[1, 4, 8, 12, 20]]
+    return {
+        "irf": out,
+        "fevd": fevd,
+        "max_eigenvalue": var.max_eigenvalue_modulus(model["A"]),
+        "n": model["n"], "k_per_equation": 1 + model["k"] * p + model["n_exog"],
+        "sample": f"{model['index'][0]} to {model['index'][-1]}",
+    }
+
+
+def sign_agreement(lp_res: pd.DataFrame, var_res: pd.DataFrame) -> dict:
+    """Spec rule: a hypothesis is supported only if LP and VAR agree in sign at the tested horizons (1-4)."""
+    lo, hi = spec()["local_projections"]["support_horizons"]
+    hs = range(lo, hi + 1)
+    signs = {h: (float(np.sign(lp_res.loc[h, "response"])), float(np.sign(var_res.loc[h, "response"]))) for h in hs}
+    return {"agree_at_all_tested_horizons": all(a == b for a, b in signs.values()), "signs_lp_var": signs}
+
+
+def run_saving_state(panel: pd.DataFrame) -> pd.DataFrame:
+    """Exploratory test (amendment 2026-11-22): is the spending response to a credit shock different when the
+    household cushion is thin? State = saving rate in the previous quarter below its median over non-pandemic
+    quarters. The rule is fixed here; it is not tuned."""
+    cfg = spec()["local_projections"]
+    system = build_system(panel, saving=True)
+    saving = panel["PSAVERT"]
+    median = saving[panel["pandemic"] == 0].median()
+    state = (saving.shift(1) < median).astype(float).where(saving.shift(1).notna())
+    outcome = 100 * np.log(panel[spec()["variables"]["spending"]])
+    before = ["unemployment", "income_growth", "inflation", "spending_growth"]
+    return lp.project_state(
+        outcome, system["credit_growth"], state, system[before], system,
+        horizons=cfg["horizons"], lags=cfg["lags"], flag=panel["pandemic"], bands=tuple(cfg["bands"]))
+
+
+def load_long_panel(start: str = "1970Q1") -> pd.DataFrame:
+    """Macro series only, from `start`, built from the raw FRED files (the long-sample check)."""
+    from src.clean.macro import build_macro
+    from src.config import sources
+
+    s = spec()
+    long_spec = {**s, "sample": {**s["sample"], "start": start}}
+    panel, _ = build_macro(PATHS["raw"], long_spec, sources()["fred"])
+    return panel
+
+
+def long_sample_report(start: str = "1970Q1", reps: int | None = None) -> tuple[pd.DataFrame, dict]:
+    panel = load_long_panel(start)
+    return run_lp(panel, burden=False), run_var(panel, reps=reps, burden=False)
 
 
 def load_panel() -> pd.DataFrame:
@@ -115,6 +204,51 @@ def main() -> int:
               f"per coefficient (n={int(thin['n'].min())}-{int(thin['n'].max())}, k={int(thin['k'].max())}); "
               "read the bands, not the point estimates.")
     print(f"\nWritten: {PATHS['tables'] / 'h1_local_projections.csv'}")
+
+    print("\nVAR (least squares, spec ordering, 4 lags, pandemic indicator); bootstrap bands")
+    v = run_var(panel)
+    v["irf"].to_csv(PATHS["tables"] / "h1_var_irf.csv")
+    v["fevd"].to_csv(PATHS["tables"] / "h1_var_fevd.csv")
+    print(f"  sample {v['sample']}, n={v['n']}, {v['k_per_equation']} coefficients per equation")
+    flag = "stable" if v["max_eigenvalue"] < 1 else "UNSTABLE: report this and do not read the long horizons"
+    print(f"  largest eigenvalue modulus of the companion matrix: {v['max_eigenvalue']:.3f} ({flag})")
+    print(v["irf"].loc[[1, 2, 3, 4, 8, 12, 16, 20]].round(3).to_string())
+    print("\n  Share of the variance of spending growth due to each shock")
+    print(v["fevd"].round(3).to_string())
+    agree = sign_agreement(res, v["irf"])
+    kill = kill_condition_met(res, v["irf"])
+    print(f"\nH1 kill condition (no significant response at any horizon, 5% level, in both LP and VAR): {kill}")
+    print(f"LP and VAR agree in sign at quarters 1-4: {agree['agree_at_all_tested_horizons']}  {agree['signs_lp_var']}")
+    print(f"Written: {PATHS['tables'] / 'h1_var_irf.csv'} and h1_var_fevd.csv")
+
+    if "--saving" in sys.argv:
+        print("\nSaving-rate checks (amendment 2026-11-22), main sample")
+        lp_s = run_lp(panel, saving=True)
+        var_s = run_var(panel, saving=True)
+        lp_s.to_csv(PATHS["tables"] / "h1_saving_lp.csv"); var_s["irf"].to_csv(PATHS["tables"] / "h1_saving_var_irf.csv")
+        pick = [1, 2, 3, 4, 8, 12, 20]
+        print(f"  LP with saving rate in the system (k={int(lp_s['k'].max())}); response and 95% band")
+        print(lp_s.loc[pick, ["response", "lo95", "hi95"]].round(3).to_string())
+        print(f"  VAR with saving rate (max eigenvalue {var_s['max_eigenvalue']:.3f}); response and 95% band")
+        print(var_s["irf"].loc[pick, ["response", "lo95", "hi95"]].round(3).to_string())
+        print(f"  Kill condition with the saving rate included: {kill_condition_met(lp_s, var_s['irf'])}")
+        st = run_saving_state(panel)
+        st.to_csv(PATHS["tables"] / "h1_saving_state.csv")
+        print("\n  Thin-cushion quarters (state 1) versus the rest (state 0): response to a credit shock")
+        cols = ["response_state1", "response_state0", "difference", "se_difference", "p_difference", "n_state1", "n_state0"]
+        print(st.loc[pick, cols].round(3).to_string())
+
+    if "--long" in sys.argv:
+        print("\nLong-sample check (amendment 2026-11-22): 1970Q1 on, no debt-service ratio")
+        long_lp, long_var = long_sample_report()
+        long_lp.to_csv(PATHS["tables"] / "h1_long_lp.csv")
+        long_var["irf"].to_csv(PATHS["tables"] / "h1_long_var_irf.csv")
+        print(f"  LP: n={int(long_lp['n'].min())}-{int(long_lp['n'].max())}, k={int(long_lp['k'].max())};  "
+              f"VAR: {long_var['sample']}, n={long_var['n']}, max eigenvalue {long_var['max_eigenvalue']:.3f}")
+        pick = [1, 2, 3, 4, 8, 12, 20]
+        print("  LP response and 90% band"); print(long_lp.loc[pick, ["response", "lo90", "hi90"]].round(3).to_string())
+        print("  VAR response and 90% band"); print(long_var["irf"].loc[pick, ["response", "lo90", "hi90"]].round(3).to_string())
+        print(f"  Same kill condition on the long sample: {kill_condition_met(long_lp, long_var['irf'])}")
     return 0
 
 
