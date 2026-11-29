@@ -188,3 +188,22 @@ amendments:
     reason: >
       The spec's version cannot fail, so it cannot check anything. This keeps its intent (the shock should
       not be predictable from what came before) with a test that can fail.
+  - date: 2026-11-29
+    added_before_running: true     # written before any threshold was estimated on the real data
+    change: fix the H2 threshold equations, which the frozen spec left open
+    detail: >
+      Main equation: the quarterly change in the flow into serious delinquency for all loans except
+      student loans (lt_all_ex_student; differenced because step 7 found it I(1)). Parallel equation:
+      real spending growth. In both, the constant and real revolving credit growth switch regime; the
+      outcome lagged one quarter, the change in unemployment and the pandemic indicator are fixed
+      controls. Threshold variable: TDSP lagged one quarter, trim 0.15, 1,000 fixed-regressor bootstrap
+      draws (Hansen 1996, heteroskedastic), 90% likelihood-ratio interval (Hansen 2000). The "regime
+      difference" in the support rule is the credit-growth coefficient above minus below the threshold;
+      H2 expects it positive for delinquency and negative for spending. The without-crisis check keeps
+      the threshold from the full sample and re-estimates the difference without 2007Q4-2012Q4. The
+      main equation decides the threshold part of H2; the spending equation is reported beside it.
+      Sensitivity: trim 0.10 and 0.20 on the level; burn-in 8 and 16 on the detrended gap.
+    reason: >
+      With about 85 quarters and 15% trimming, each regime can hold as few as 13 quarters, so only two
+      coefficients can switch. The delinquency equation is the main one because H1 found no aggregate
+      spending response to credit.
