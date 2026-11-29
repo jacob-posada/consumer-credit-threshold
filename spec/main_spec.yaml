@@ -126,6 +126,7 @@ robustness:
   - split the sample at 2015 and compare responses across the halves
   - H1 long sample, 1970Q1 on, without the debt-service ratio (amendment 2026-11-22)
   - H1 with the personal saving rate in the system (amendment 2026-11-22)
+  - H2b state panel and national burden interaction (amendment 2026-11-29)
   - H3 lead-lag and Granger tests on levels instead of first differences
   - threshold on the detrended burden and with the crisis quarters dropped (pre-registered under threshold.identification)
 
@@ -207,3 +208,32 @@ amendments:
       With about 85 quarters and 15% trimming, each regime can hold as few as 13 quarters, so only two
       coefficients can switch. The delinquency equation is the main one because H1 found no aggregate
       spending response to credit.
+  - date: 2026-11-29
+    added_before_running: true     # written after the H2 threshold test was run and refuted; before any H2b estimate
+    change: add H2b, a secondary hypothesis, and skip step 15
+    detail: >
+      H2 stays refuted as recorded (no threshold in TDSP). Step 15 (regime-split projections at the
+      estimated threshold) is not run: the test rejected the threshold, and the high regime is 15
+      quarters, all 2005Q4-2009Q4. H2b asks the same question without a sharp national break.
+      (1) National, the frozen spec's continuous-interaction cross-check: the H1 local projections
+      with the credit shock interacted with last quarter's TDSP (centred), and separately with its
+      detrended gap; outcomes real spending and the delinquency flow excluding student loans.
+      Primary reading: the interaction at horizon 4 with its 95% band; all horizons reported.
+      (2) State panel: 50 states and DC, 2004-2025, annual (NY Fed state statistics, Q4 of each
+      year; BEA per capita income and spending). Burden = debt excluding student loans per capita
+      / per capita income, lagged one year. Main outcome: the change in the balance-weighted share
+      of auto, card and mortgage debt 90+ days late; secondary: per capita spending growth.
+      Credit = growth in debt excluding student loans per capita. Controls: income growth and the
+      outcome lagged one year. State and year fixed effects; standard errors clustered by state.
+      Two tests per equation with a Bonferroni split: the credit x burden interaction (p <= 0.025)
+      and a panel threshold in burden for the credit coefficient (trim 0.15, 100 grid points,
+      1,000 wild cluster bootstrap draws, p <= 0.05). H2b is supported if the main equation passes
+      either test with the expected sign (credit raises delinquency more where burden is higher);
+      the spending equation (expected: less spending) is reported beside it. The verdict line in
+      src/models/h2b.py applies this rule.
+    reason: >
+      In national data the burden level stands in for the 2007-2012 crisis, so no national test can
+      separate the two. Year effects in a state panel remove the national cycle and compare states
+      in the same year. States are also groups, which is the thesis's claim that aggregates hide
+      what happens underneath. Debt-to-income replaces the debt-service ratio because no state
+      debt-service ratio is published.

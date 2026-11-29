@@ -33,13 +33,18 @@ nyfed:
   quarterly_report:
     name: Quarterly Report on Household Debt and Credit, underlying data
     landing_page: https://www.newyorkfed.org/microeconomics/hhdc
-    tables:
-      - flow into serious delinquency by loan type
-      - flow into serious delinquency by age
+    tables:   # sheet names in the workbook; confirmed by inspection on 2026-11-22 (2026Q3 release)
+      loan_type: {sheet: Page 14 Data, span: 2003Q1-2026Q3, note: "columns AUTO, CC, MORTGAGE, HELOC, STUDENT LOAN, OTHER, ALL"}
+      age_all_loans: {sheet: Page 24 Data, span: 2000Q1-2026Q3, note: "18-29 .. 70+, all; four-quarter moving sum"}
+      age_credit_card: {sheet: Page 27 Data, span: 2000Q1-2026Q3, note: "same age groups; four-quarter moving sum"}
+      age_auto: {sheet: Page 26 Data}
+      age_mortgage: {sheet: Page 25 Data}
+      age_student_loan: {sheet: Page 28 Data}
+      quarter_label_format: "YY:Qn (for example 26:Q3)"
     # The newest release is found by trying recent quarters, newest first.
     url_template: https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/hhd_c_report_{year}q{quarter}.xlsx
     databank: https://www.newyorkfed.org/microeconomics/databank.html
-    contents_checked: false   # which tab holds age and loan-type flows is confirmed by inspection
+    contents_checked: true
     role: outcome
 
   income_quartiles:
@@ -47,5 +52,20 @@ nyfed:
     post: https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/
     file_url: https://libertystreeteconomics.newyorkfed.org/wp-content/uploads/sites/2/2026/11/LSE_2026_scally-hhdc2026q3.xlsx
     smoothing: four-quarter moving sum
-    span: unknown   # checked in step 4
+    span: 2016Q1-2026Q3   # 43 quarters, credit cards only; sheet "Chart 1", quarter label like 2016Q1
+    sheet: Chart 1
     role: outcome
+
+# H2b state panel (amendment 2026-11-29). Annual, all 50 states and DC.
+states:
+  codes: [AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY]
+  nyfed_annual:
+    name: State Level Household Debt Statistics (Q4 of each year)
+    file_url: https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/area_report_by_year.xlsx
+    span: 2003-2025   # February 2026 edition, inspected 2026-11-29; PR has gaps from 2017 and is not used
+    sheets: {total: total, student: studentloan, auto: auto, card: creditcard, mortgage: mortgage,
+             auto_dq: auto_delinq, card_dq: creditcard_delinq, mortgage_dq: mortgage_delinq}
+    units: "balances in dollars per consumer with a credit file; delinquency in percent of balance 90+ days late"
+  fred_templates:   # annual BEA series on FRED, one per state
+    income: {id: "{st}PCPI", name: Per capita personal income, units: dollars}
+    spending: {id: "{st}PCEPC", name: Per capita personal consumption expenditures, units: dollars}

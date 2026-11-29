@@ -177,3 +177,54 @@ def project_state(
             row[f"lo{pct}_difference"], row[f"hi{pct}_difference"] = d - crit * sd, d + crit * sd
         rows.append(row)
     return pd.DataFrame(rows).set_index("h")
+
+
+def project_interaction(
+    outcome_log: pd.Series,
+    shock: pd.Series,
+    state: pd.Series,
+    contemporaneous: pd.DataFrame,
+    system: pd.DataFrame,
+    horizons: int = 20,
+    lags: int = 4,
+    augment: bool = True,
+    flag: pd.Series | None = None,
+) -> pd.DataFrame:
+    """Local projections where the response to a one-sd shock changes linearly with `state`.
+
+    `state` is centred on its sample mean, so `response` is the effect at the average state and
+    `interaction` the change in that effect per unit of state. `state` must be known before the shock
+    (pass a lagged variable). Standard errors HC1 with the augmentation lag.
+    """
+    n_lags = lags + (1 if augment else 0)
+    lag_block = lagged(system, n_lags)
+    ctrl_cols = list(contemporaneous.columns) + list(lag_block.columns)
+    sc = pd.concat([shock.rename("shock"), contemporaneous, lag_block], axis=1).dropna()
+    _, rx, _ = ols(sc["shock"].values, np.column_stack([np.ones(len(sc)), sc[ctrl_cols].values]))
+    sigma = float(rx.std(ddof=len(ctrl_cols) + 1))
+    s = state - state.dropna().mean()
+    base = pd.concat([shock.rename("shock"), (shock * s).rename("shock_x_state"), s.rename("state"),
+                      contemporaneous, lag_block], axis=1)
+    rows = []
+    for h in range(horizons + 1):
+        dep = (outcome_log.shift(-h) - outcome_log.shift(1)).rename("dep")
+        parts = [dep, base] + ([window_flag(flag, h).rename("flag")] if flag is not None else [])
+        data = pd.concat(parts, axis=1).dropna()
+        regs = data.drop(columns="dep")
+        if "flag" in regs and regs["flag"].nunique() < 2:
+            regs = regs.drop(columns="flag")
+        X = np.column_stack([np.ones(len(regs)), regs.values])
+        y = data["dep"].values
+        beta, resid, xtx_inv = ols(y, X)
+        cov = hc1_cov(X, resid, xtx_inv)
+        i0, i1 = list(regs.columns).index("shock") + 1, list(regs.columns).index("shock_x_state") + 1
+        dof = max(len(y) - X.shape[1], 1)
+        b, se = beta[i1] * sigma, np.sqrt(cov[i1, i1]) * sigma
+        exact = resid.std() < 1e-8
+        crit = stats.t.ppf(0.975, dof)
+        rows.append({"h": h, "response": 0.0 if exact else beta[i0] * sigma,
+                     "interaction": 0.0 if exact else b, "se_interaction": np.nan if exact else se,
+                     "lo95_interaction": np.nan if exact else b - crit * se, "hi95_interaction": np.nan if exact else b + crit * se,
+                     "p_interaction": np.nan if exact or se == 0 else float(2 * (1 - stats.t.cdf(abs(b / se), dof))),
+                     "n": len(y), "k": X.shape[1]})
+    return pd.DataFrame(rows).set_index("h")

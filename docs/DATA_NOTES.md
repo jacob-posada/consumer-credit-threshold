@@ -141,3 +141,24 @@ ADF test rejects and KPSS does not (5%), a unit root if the reverse, ambiguous o
   (`h3.series_form` in the spec).
 - **Zivot-Andrews.** The estimated break dates cluster in 2010-2012 and 2020, matching the crisis and
   the pandemic; they do not overturn the unit-root calls for the model series.
+
+## State panel for H2b (added 2026-11-29)
+
+`python -m src.fetch --source states` then `python -m src.clean.states` write
+`data/processed/state_panel.csv`: 50 states and DC, 2003-2025, one row per state and year.
+
+- **NY Fed State Level Household Debt Statistics** (`area_report_by_year.xlsx`, February 2026
+  edition). Fourth quarter of each year, all states and DC, complete for 2003-2025. Puerto Rico has
+  gaps from 2017 and is not used. Balances are dollars per consumer with a credit file (a 5% sample;
+  student loans a 1% sample, so they are noisier). Delinquency is the share of each loan type's
+  balance 90+ days late: a stock, not the flow used in the national work.
+- **BEA via FRED, annual:** per capita personal income (`{ST}PCPI`) and per capita consumer
+  spending (`{ST}PCEPC`), both per resident and nominal. Year fixed effects absorb national
+  inflation, so they are not deflated.
+- **Burden** = (total debt minus student loans) per capita / per capita income. The two "per capita"
+  bases differ (credit-file holders versus residents), so levels are not strictly comparable across
+  states; state fixed effects compare each state with itself, and the threshold test compares levels,
+  so that limitation is stated with its results.
+- **Not used:** the Fed Board's state debt-to-income file (Enhanced Financial Accounts). It is
+  quarterly for all states, but reports only which of ten ranges each state falls in, too coarse
+  for a threshold.
