@@ -1,6 +1,6 @@
 # Credit, Spending, and the Debt-Burden Threshold
 
-> **Status:** in progress. H1 is complete (a well-tested null, below). H2, the debt-burden threshold, is next, then H3, the borrower groups.
+> **Status:** in progress. H1 and H2 are complete; H3, the borrower groups, is next.
 
 ## Question
 
@@ -15,7 +15,8 @@ Credit growth raises real spending in the short run, but the effect weakens and 
 | | Hypothesis | Main test | Status |
 | --- | --- | --- | --- |
 | H1 | Credit growth raises real spending in the short run, and the effect fades over a measurable horizon | Local projections and a VAR, with a supply instrument | **Refuted on aggregate data** |
-| H2 | Past a debt-service threshold, extra credit yields diminishing returns on spending and rising delinquency | Threshold regression, regime-split projections, debt recursion | Not yet run |
+| H2 | Past a debt-service threshold, extra credit yields diminishing returns on spending and rising delinquency | Threshold regression on the national debt-service ratio | **Refuted:** no threshold separable from the 2008 crisis |
+| H2b | Credit's effect worsens as households get more indebted (added after H2) | State panel: 50 states and DC, 2004–2025, compared within each year | **Supported for delinquency, not for spending** |
 | H3 | Borrower groups cross the threshold at different times, so aggregates understate fragility | Lead-lag tests and parallel analysis by age and neighborhood income | Not yet run |
 
 The tests, kill conditions and robustness checks were fixed in [`spec/main_spec.yaml`](spec/main_spec.yaml) and tagged `spec-frozen` before any hypothesis was estimated. Every later change is logged there as a dated amendment, written before the analysis it adds was run.
@@ -46,7 +47,39 @@ What else was checked:
 
 Tables: `outputs/tables/h1_*.csv`.
 
-### H2 and H3
+### H2: no national debt-service threshold
+
+The pre-registered test finds no threshold in the national debt-service ratio, for delinquency (bootstrap p = 0.43) or spending (p = 0.56). The splits that appear in the robustness checks each isolate an episode, the 2005–2009 run-up and crisis or the 2009–2013 deleveraging, rather than a burden level, and most point the opposite way to H2. In national data, high debt service and the crisis are the same quarters, so a national test can't tell them apart. The regime-split projections planned as H2's second step were skipped, as recorded in the spec, because the threshold they needed was rejected.
+
+### H2b: across states, the same borrowing is riskier where debt is higher
+
+H2b compares states in the same year, removing the national cycle and the crisis. Across 50 states and D.C. from 2004 to 2025, states where households owe more relative to their income have a larger rise in delinquency following credit growth. The effect grows steadily with debt and sharpens near the top. Above a debt-to-income level of about 1.15, the same credit growth is followed by more than twice the rise in delinquency. Credit's support for spending, on the other hand, does not change with debt. In stretched states, borrowing still lifts spending. Its cost shows up later in missed payments. 
+
+| State panel, state and year fixed effects, errors clustered by state | Estimate | p |
+| --- | --- | --- |
+| Delinquency: change in credit's effect per unit of debt-to-income | 0.092 | < 0.001 |
+| Delinquency: threshold in debt-to-income (bootstrap) | 1.15 | < 0.001 |
+| Delinquency: credit's effect below vs above the threshold | 0.032 vs 0.076 | < 0.001 |
+| Spending: change in credit's effect per unit of debt-to-income | 0.017 | 0.61 |
+
+The rules, written into the spec before the panel was estimated, required p ≤ 0.025 for the interaction or p ≤ 0.05 for the threshold in the delinquency equation.
+
+Checks run after the main result was seen, so labelled post-hoc. The delinquency interaction stays significant in every one:
+
+| Check | Interaction | p |
+| --- | --- | --- |
+| Without 2007–2012 | 0.058 | 0.006 |
+| Without CA, NV, AZ, FL (the housing-boom states) | 0.060 | < 0.001 |
+| Without HI and UT (most often above the threshold) | 0.097 | < 0.001 |
+| Next year's delinquency instead of this year's | 0.215 | < 0.001 |
+| Controlling for state house price growth | 0.080 | < 0.001 |
+| … and letting credit's effect vary with house prices | 0.082 | < 0.001 |
+
+These are associations: credit growth is not instrumented. The threshold mixes two "per capita" bases (NY Fed balances per consumer with a credit file, BEA income per resident), so 1.15 ranks states rather than measuring a literal debt-to-income ratio. Nationally, the same interaction with the debt-service ratio does not survive detrending ([`docs/DATA_NOTES.md`](docs/DATA_NOTES.md)).
+
+Tables: `outputs/tables/h2_*.csv`, `outputs/tables/h2b_*.csv`.
+
+### H3
 
 *To be added.*
 
@@ -62,6 +95,10 @@ make test                               # check the setup
 make data                               # download and clean (writes data/raw/MANIFEST.json)
 make diagnostics                        # unit-root and cointegration tests
 make h1                                 # every H1 estimate and check above
+make h2                                 # national threshold test
+python -m src.fetch --source states     # state data for H2b (also part of make data)
+python -m src.clean.states
+python -m src.models.h2b                # national interaction, state panel, post-hoc checks
 ```
 
 Run `make help` to list every target. Downloads are tied to the date in `data/raw/MANIFEST.json`; FRED and the NY Fed revise past data, so a later download can move the numbers slightly.
@@ -91,11 +128,11 @@ FRED (BEA, Federal Reserve Board, BLS series), the New York Fed's *Quarterly Rep
 
 ## Limits
 
-There is no public quarterly spending data by age or income group, so H1 and H2 are aggregate, and H3 tests group delinquency rather than group spending. The debt-service ratio starts in 2005, so the financial crisis dominates the H2 sample; two pre-registered checks address this.
+There is no public quarterly spending data by age or income group, so H1 and H2 are aggregate, and H3 tests group delinquency rather than group spending. The debt-service ratio starts in 2005, so the financial crisis dominates the H2 sample. State data are annual and come as debt-to-income rather than debt service; H2b uses them to compare states within each year.
 
 ## Future work
 
-Bayesian VAR; long-history threshold on the Fed's older debt-service series (1980–2024); a state panel; delinquency-at-risk quantile models; broader income data.
+Instrumenting state credit growth; Bayesian VAR; long-history threshold on the Fed's older debt-service series (1980–2024); delinquency-at-risk quantile models; broader income data.
 
 ## Background
 
