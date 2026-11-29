@@ -162,3 +162,16 @@ amendments:
       sequence "saving falls, then credit rises" is a direct form of the thesis. Neither analysis can
       change the H1 verdict: (1) is a robustness check and (2) is labelled exploratory, with no kill
       condition, and is reported whatever it shows.
+  - date: 2026-11-29
+    added_before_running: true     # first stage examined; second stage not yet run
+    change: fix the instrument lag, which the frozen spec left open
+    detail: >
+      Use DRTSCLCC at the lag (0 to 8 quarters) with the largest robust first-stage F, with the full
+      control set (variables ordered before credit, five lags of the system, card delinquency lagged one
+      quarter, pandemic indicator). The choice uses the first stage only, never the outcome. Report the
+      first-stage F at every lag, the 2SLS response with bands, and Anderson-Rubin p-values, which are
+      valid even with a weak instrument. Card delinquency (lt_cc) is the "lagged delinquency" control,
+      since the instrument concerns card standards.
+    reason: >
+      The spec named the instrument but not its timing, and banks' standards act on credit with a delay.
+      Choosing the lag on first-stage strength alone keeps the outcome out of the choice.

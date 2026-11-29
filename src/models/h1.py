@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import PATHS, spec
-from src.models import lp, var
+from src.models import iv, lp, var
 
 
 def build_system(panel: pd.DataFrame, burden: bool = True, saving: bool = False) -> pd.DataFrame:
@@ -160,6 +160,50 @@ def run_saving_state(panel: pd.DataFrame) -> pd.DataFrame:
         horizons=cfg["horizons"], lags=cfg["lags"], flag=panel["pandemic"], bands=tuple(cfg["bands"]))
 
 
+WEAK_F = 10.0  # the usual rule of thumb for a single instrument (Staiger and Stock)
+
+
+def iv_controls(panel: pd.DataFrame, system: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(variables ordered before credit, extra controls). Spec: lagged delinquency and UNRATE;
+    UNRATE is already in the system, and the delinquency is the card flow, lagged one quarter."""
+    before = system[["unemployment", "income_growth", "inflation", "spending_growth"]]
+    extra = panel[["lt_cc"]].shift(1).rename(columns={"lt_cc": "card_delinquency_L1"})
+    return before, extra
+
+
+def first_stage_by_lag(panel: pd.DataFrame, max_lag: int = 8) -> pd.DataFrame:
+    """Robust first-stage F of DRTSCLCC lagged 0..max_lag, with the full control set. Uses no outcome."""
+    system = build_system(panel)
+    before, extra = iv_controls(panel, system)
+    lags = spec()["local_projections"]["lags"] + 1
+    w = pd.concat([before, lp.lagged(system, lags), extra, panel["pandemic"].rename("flag")], axis=1)
+    rows = []
+    for L in range(max_lag + 1):
+        r = iv.first_stage(system["credit_growth"], panel["DRTSCLCC"].shift(L).rename("z").to_frame(), w)
+        rows.append({"lag": L, "first_stage_F": r["F"], "coef": r["coef"][0], "n": r["n"]})
+    return pd.DataFrame(rows).set_index("lag")
+
+
+def run_iv(panel: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, int]:
+    """Step 11. Instrument lag: the one with the largest first-stage F (amendment 2026-11-29), chosen
+    before the second stage is run. Responses are scaled to the same one-sd shock as the recursive LP."""
+    cfg = spec()["local_projections"]
+    fs = first_stage_by_lag(panel)
+    lag = int(fs["first_stage_F"].idxmax())
+    system = build_system(panel)
+    before, extra = iv_controls(panel, system)
+    n_lags = cfg["lags"] + 1
+    ctrl = pd.concat([before, lp.lagged(system, n_lags)], axis=1)
+    sc = pd.concat([system["credit_growth"].rename("x"), ctrl], axis=1).dropna()
+    _, rx, _ = lp.ols(sc["x"].values, np.column_stack([np.ones(len(sc)), sc.drop(columns="x").values]))
+    sigma = float(rx.std(ddof=ctrl.shape[1] + 1))
+    res = iv.project_iv(
+        100 * np.log(panel[spec()["variables"]["spending"]]), system["credit_growth"],
+        panel["DRTSCLCC"].shift(lag).rename("lending_standards").to_frame(), before, system,
+        extra_controls=extra, horizons=cfg["horizons"], lags=cfg["lags"], flag=panel["pandemic"], scale=sigma)
+    return res, fs, lag
+
+
 def load_long_panel(start: str = "1970Q1") -> pd.DataFrame:
     """Macro series only, from `start`, built from the raw FRED files (the long-sample check)."""
     from src.clean.macro import build_macro
@@ -220,6 +264,20 @@ def main() -> int:
     print(f"\nH1 kill condition (no significant response at any horizon, 5% level, in both LP and VAR): {kill}")
     print(f"LP and VAR agree in sign at quarters 1-4: {agree['agree_at_all_tested_horizons']}  {agree['signs_lp_var']}")
     print(f"Written: {PATHS['tables'] / 'h1_var_irf.csv'} and h1_var_fevd.csv")
+
+    if "--iv" in sys.argv:
+        print("\nInstrument (step 11): banks' card lending standards (DRTSCLCC), two-stage least squares")
+        res_iv, fs, lag = run_iv(panel)
+        fs.to_csv(PATHS["tables"] / "h1_iv_first_stage.csv"); res_iv.to_csv(PATHS["tables"] / "h1_iv.csv")
+        print("  First stage by lag (robust F; under 10 means weak):")
+        print(fs.round(3).to_string())
+        weak = fs.loc[lag, "first_stage_F"] < WEAK_F
+        print(f"  Lag used: {lag}. Weak instrument: {weak}")
+        pick = [0, 1, 2, 3, 4, 8, 12, 20]
+        print(res_iv.loc[pick, ["response", "lo95", "hi95", "ar_p", "first_stage_F"]].round(3).to_string())
+        if weak:
+            print("  Spec rule (instrument.if_weak): the recursive estimates are the main H1 result. The 2SLS bands are not "
+                  "reliable; the Anderson-Rubin p-values (ar_p) remain valid but have little power.")
 
     if "--saving" in sys.argv:
         print("\nSaving-rate checks (amendment 2026-11-22), main sample")
