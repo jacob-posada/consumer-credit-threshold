@@ -249,3 +249,30 @@ amendments:
     reason: >
       The obvious threats to the main result: the crisis, the housing-boom states, the states most
       often above the threshold, same-year timing, and house prices driving both debt and delinquency.
+  - date: 2026-11-29
+    added_before_running: true     # written before any H3 estimate
+    change: reword H3 and fix how its tests are run
+    detail: >
+      Wording: "Stress builds in some borrower groups before others, so aggregates understate
+      fragility" replaces "Borrower groups cross the threshold at different times", since H2 found no
+      national threshold. The tests are unchanged in substance and do not use a threshold.
+      Series: credit card flow into serious delinquency by age (six bands, 2005Q1 on) and by zip-code
+      income quartile (2016Q1 on); loan types secondary. First differences (levels as robustness).
+      Aggregate excluding the tested group: the equal-weighted mean of the other groups in its family
+      (no balance weights exist for income quartiles; loan types use lagged balances).
+      Lead test: regress the aggregate on four of its own lags, the group lagged one quarter, the group
+      lagged two to four quarters, and the pandemic indicator; Wald test on lags two to four with
+      Newey-West errors (4 lags, for the overlapping moving sums); Holm across the ten primary groups;
+      a group "leads by at least two quarters" if its adjusted p <= 0.05. Cross-correlations at leads
+      0-8 and the reverse test are reported, not decisive.
+      Parallel analysis: eigenvalues of the correlation matrix of the standardized differenced series,
+      age and income separately; comparator = 5,000 data sets in which each series is circular-block-
+      resampled (8-quarter blocks) on its own, preserving its autocorrelation; a component passes if
+      its eigenvalue exceeds the comparator's 95th percentile. Divergence = a component beyond the first
+      passes. Stress index = first-component score; its share in rolling 32-quarter windows.
+      Support: full if a primary group leads and divergence passes, partial if one, refuted if neither.
+    reason: >
+      The H3 wording assumed a threshold that H2 did not find. The original "random data of the same
+      size" comparator ignores the strong autocorrelation of four-quarter moving sums, which inflates
+      false passes; block resampling keeps it. Lags two to four make "leads by at least two quarters"
+      a direct test.
