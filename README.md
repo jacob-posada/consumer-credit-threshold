@@ -1,6 +1,6 @@
 # Credit, Spending, and the Debt-Burden Threshold
 
-> **Status:** in progress. Setup, data download and cleaning are complete; descriptive charts are next.
+> **Status:** in progress. H1 is complete (a well-tested null, below). H2, the debt-burden threshold, is next, then H3, the borrower groups.
 
 ## Question
 
@@ -12,17 +12,43 @@ Credit growth raises real spending in the short run, but the effect weakens and 
 
 ## Hypotheses
 
-| | Hypothesis | Main test |
-| --- | --- | --- |
-| H1 | Credit growth raises real spending in the short run, and the effect fades over a measurable horizon | Local projections and a VAR, with a supply instrument |
-| H2 | Past a debt-service threshold, extra credit yields diminishing returns on spending and rising delinquency | Threshold regression, regime-split projections, debt recursion |
-| H3 | Borrower groups cross the threshold at different times, so aggregates understate fragility | Lead–lag tests and parallel analysis by age and neighborhood income |
+| | Hypothesis | Main test | Status |
+| --- | --- | --- | --- |
+| H1 | Credit growth raises real spending in the short run, and the effect fades over a measurable horizon | Local projections and a VAR, with a supply instrument | **Refuted on aggregate data** |
+| H2 | Past a debt-service threshold, extra credit yields diminishing returns on spending and rising delinquency | Threshold regression, regime-split projections, debt recursion | Not yet run |
+| H3 | Borrower groups cross the threshold at different times, so aggregates understate fragility | Lead-lag tests and parallel analysis by age and neighborhood income | Not yet run |
 
-Kill conditions for each hypothesis are fixed in [`spec/main_spec.yaml`](spec/main_spec.yaml) before estimation.
+The tests, kill conditions and robustness checks were fixed in [`spec/main_spec.yaml`](spec/main_spec.yaml) and tagged `spec-frozen` before any hypothesis was estimated. Every later change is logged there as a dated amendment, written before the analysis it adds was run.
 
 ## Findings
 
-*To be added as each hypothesis is estimated.*
+### H1: no aggregate effect of credit on spending
+
+Using aggregate US data, there is no significant change in real consumer spending after a credit shock at any horizon up to five years. That holds in both models, on 2006–2026 data and on a longer sample back to 1970, with and without the savings rate. This result is consistent with the mixed US evidence on credit and aggregate spending, and with effects that differ across households and can cancel out when averaged. The aggregate data cannot tell these apart, so H2 and H3 will test the second reading. 
+
+Cumulative change in real spending (100 × log points) after a one-standard-deviation credit shock, with 90% bands:
+
+| | Quarter 1 | Quarter 4 | Quarter 20 |
+| --- | --- | --- | --- |
+| Local projections, 2006–2026 | 0.29 (0.01 to 0.57) | 0.39 (−0.13 to 0.91) | −0.76 (−1.67 to 0.14) |
+| VAR, 2006–2026 | 0.10 (−0.05 to 0.21) | 0.07 (−0.14 to 0.23) | −0.08 (−0.18 to 0.08) |
+| Local projections, 1970–2026 | −0.03 (−0.09 to 0.03) | 0.00 (−0.12 to 0.12) | −0.08 (−0.44 to 0.27) |
+| VAR, 1970–2026 | −0.05 (−0.12 to 0.03) | 0.06 (−0.08 to 0.23) | 0.10 (−0.06 to 0.25) |
+
+The tests use a 5% level, and no horizon's 95% band excludes zero in either model, which is the pre-set kill condition. The quarter-1 local projection clears zero only at 90% (p = 0.09) and disappears with 2 or 6 lags, or without the pandemic quarters.
+
+What else was checked:
+
+- **Is the shock clean?** Yes. It cannot be predicted from earlier spending, banks' lending standards, or card delinquency (placebo, joint p = 0.89).
+- **A causal estimate.** Banks' card lending standards (Senior Loan Officer Survey) were the planned instrument for credit supply. They track credit growth on their own, but add almost nothing once credit growth's own recent past is controlled for (first-stage F below 1 at every lag). No reliable causal estimate is possible with them. Under the pre-set rule the recursive estimates above are the main result.
+- **Savings rate.** Adding it to the model changes nothing. An exploratory test found larger responses at quarters 2–4 when the previous quarter's savings rate was below its median (p = 0.04 at quarter 2), but the sign reverses at quarters 8–12. It also does not survive a correction for testing several horizons, so it is reported as suggestive only.
+- **Unit roots.** Spending, income, prices and credit are I(1) with no evidence of cointegration, so the models use growth rates ([`docs/DATA_NOTES.md`](docs/DATA_NOTES.md)). 
+
+Tables: `outputs/tables/h1_*.csv`.
+
+### H2 and H3
+
+*To be added.*
 
 ## Reproduce
 
@@ -30,36 +56,42 @@ Requires Python 3.11+ and a free [FRED API key](https://fred.stlouisfed.org/docs
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt         # or: conda env create -f environment.yml
+pip install -r requirements.txt         # exact versions used: requirements.lock
 cp .env.example .env                    # then add your FRED API key
 make test                               # check the setup
-make all                                # data → models → figures → note
+make data                               # download and clean (writes data/raw/MANIFEST.json)
+make diagnostics                        # unit-root and cointegration tests
+make h1                                 # every H1 estimate and check above
 ```
 
-Run `make help` to list every target.
+Run `make help` to list every target. Downloads are tied to the date in `data/raw/MANIFEST.json`; FRED and the NY Fed revise past data, so a later download can move the numbers slightly.
 
 ## Repository layout
 
 ```
 ├── Makefile              # pipeline entry point
-├── spec/main_spec.yaml   # main specification, frozen before estimation
+├── spec/main_spec.yaml   # main specification, frozen before estimation; amendments logged
 ├── config/sources.yaml   # every data series and where it comes from
 ├── data/raw/             # downloads, never edited by hand
 ├── data/processed/       # cleaned analysis data
 ├── src/
 │   ├── fetch/            # FRED, NY Fed quarterly report, NY Fed income file
 │   ├── clean/            # quarterly aggregation, deflating, NY Fed tables, data checks
-│   ├── models/           # local projections, VAR, IV, threshold, recursion, factors
+│   ├── models/           # diagnostics, local projections, VAR, IV (later: threshold, factors)
 │   └── figures/
 ├── docs/DATA_NOTES.md    # every cleaning choice and known data limit
-├── tests/
+├── tests/                # unit tests on simulated data with known answers, and data checks
 ├── note/                 # research note and theory note (Quarto)
 └── outputs/              # figures and tables
 ```
 
 ## Data
 
-FRED (BEA, Federal Reserve Board, BLS series), the New York Fed's *Quarterly Report on Household Debt and Credit*, and the New York Fed's chart data on credit card delinquency by zip-code income quartile. Each download is recorded with its date in `data/raw/MANIFEST.json`, so results are tied to a data vintage. Every cleaning choice, series treatment and known limitation is documented in [`docs/DATA_NOTES.md`](docs/DATA_NOTES.md).
+FRED (BEA, Federal Reserve Board, BLS series), the New York Fed's *Quarterly Report on Household Debt and Credit*, and the New York Fed's chart data on credit card delinquency by zip-code income quartile. Every cleaning choice, series treatment and known limitation is documented in [`docs/DATA_NOTES.md`](docs/DATA_NOTES.md).
+
+## Limits
+
+There is no public quarterly spending data by age or income group, so H1 and H2 are aggregate, and H3 tests group delinquency rather than group spending. The debt-service ratio starts in 2005, so the financial crisis dominates the H2 sample; two pre-registered checks address this.
 
 ## Future work
 
@@ -67,4 +99,4 @@ Bayesian VAR; long-history threshold on the Fed's older debt-service series (198
 
 ## Background
 
-This project tests and extends the argument in [my article on household debt](LINK-TO-ARTICLE).
+This project tests and extends the argument in [my article on household debt](https://www.ibisworld.com/blog/record-debt-levels-for-americans/1/1126/).

@@ -278,6 +278,9 @@ def load_panel() -> pd.DataFrame:
 
 
 def main() -> int:
+    # With no flags, run everything (as `make h1` does); flags select sections after the main estimates.
+    if not any(a.startswith("--") for a in sys.argv[1:]):
+        sys.argv += ["--iv", "--placebo", "--saving", "--long"]
     panel = load_panel()
     PATHS["tables"].mkdir(parents=True, exist_ok=True)
 
