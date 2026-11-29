@@ -305,7 +305,7 @@
   "retrieved_at": {
     "fred": "2026-11-22T18:28:27+00:00",
     "nyfed": "2026-11-22T18:28:36+00:00",
-    "states": "2026-11-29T22:20:25+00:00"
+    "states": "2026-11-29T22:37:46+00:00"
   },
   "states": {
     "AKPCEPC": {
@@ -320,6 +320,12 @@
       "n_obs": 76,
       "sha256": "ea2a3ea21378bd8ebf5558c9c1a85f7dac20d4bfacc13f6a0114f26a0738fb85"
     },
+    "AKSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "5ae33b642d6706985abdf7d63eed436f3c1f868e6494e30e4a66fb44b7342b6f"
+    },
     "ALPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -331,6 +337,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "04539e7ceb5fbde667fd7d3678bcfae485d0a4aae597a02fae3178c0a88c6009"
+    },
+    "ALSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "689b0b51e354b4dfd3ffe232527cbc4f6ed6b799abf5dafd29a57f86b4bcc639"
     },
     "ARPCEPC": {
       "first_obs": "1997-01-01",
@@ -344,6 +356,12 @@
       "n_obs": 97,
       "sha256": "cfbfb282e46dc0fcf8c88437016e49bbc431f62d07d0b7076c7459513fecfb2f"
     },
+    "ARSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "ea59c4d334fb3007398be836ef611de29f98216aa5ff5e48543ba05c5581c895"
+    },
     "AZPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -355,6 +373,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "100b5ef3abca7d60ff791da5a88951430ba6ef9bfc2adf0f6f1761e70c84a0da"
+    },
+    "AZSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "1e0eb61232e16edb53cecd3ae9d246fdee69f5a312f4855683e220f73a600f1f"
     },
     "CAPCEPC": {
       "first_obs": "1997-01-01",
@@ -368,6 +392,12 @@
       "n_obs": 97,
       "sha256": "c4d0b90e6eb58a6a9ff7b18e2dc4e687eb4da93c0063e19e4114472cd40f8387"
     },
+    "CASTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "4087bd5b4cd5a8a2744e3e5b5ed0e425a2de85007463e6b213752a949f22cd61"
+    },
     "COPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -379,6 +409,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "52704cd92c2f08dfbb98a7cd40484af2db7352af2178aca076d715e199775807"
+    },
+    "COSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "7945bbe22bbca33e00dc3fff8b0820962c64dd8a6fbc829be05eaa8b8e3b3000"
     },
     "CTPCEPC": {
       "first_obs": "1997-01-01",
@@ -392,6 +428,12 @@
       "n_obs": 97,
       "sha256": "83979c3b864e36a4902ee5a4c0c9b29caf668a338d8404273066d1205ce28f6b"
     },
+    "CTSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "ddfdee5b23df75624bb59812d150576ddc7b7c6ae7ca412d67485d0b065219d7"
+    },
     "DCPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -403,6 +445,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "ba6e69e0fc64ce4c0c22e60bbbbd13e7e44d02f8607a1975594e1512347303dd"
+    },
+    "DCSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "7ccf9f7b502253b94ce1785e46fb28b6a3565dfd0a0ab741efb742da860eb7cf"
     },
     "DEPCEPC": {
       "first_obs": "1997-01-01",
@@ -416,6 +464,12 @@
       "n_obs": 97,
       "sha256": "9f557649c459fffa6ac7b761433f75c9ecc658efd58d77725ff1726bc165cd15"
     },
+    "DESTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "46d6d7befd825967155fd1c23ac79f34a6afea0920a029e4aca0731a736ddc9e"
+    },
     "FLPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -427,6 +481,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "f084139a57c68c4dc6e6d9291dda497b0cbe34e313def630125a515e919521ec"
+    },
+    "FLSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "bf714bfc68e5992006ab91c37d35083c57280283f25f4bcee35e639160f00fee"
     },
     "GAPCEPC": {
       "first_obs": "1997-01-01",
@@ -440,6 +500,12 @@
       "n_obs": 97,
       "sha256": "9e32b08931d187d59d077dff1ab2339f9b10b6c4c7c790c5bdc3853adb6c9a28"
     },
+    "GASTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "b729b94ea9dbf56d32da2dbbf45ff4e49bcbde1775b74bf94f945365fa65f22f"
+    },
     "HIPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -451,6 +517,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 76,
       "sha256": "9411faf5ef46ede8a81e9179e63bed0220e5766a46f8280860aa72a4c80a1020"
+    },
+    "HISTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "709d80de607dea06b98feb75e6621bdf321c8dd258753b6cb5ac5646944acf90"
     },
     "IAPCEPC": {
       "first_obs": "1997-01-01",
@@ -464,6 +536,12 @@
       "n_obs": 97,
       "sha256": "c3651ecf063aec4fbfeaf910abbaac677136afd54c9cb3bfa8e6c3caf231fd7f"
     },
+    "IASTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "f12041174e66ae5199eb8f00cbdc23cc0fab40bc28cec3e47e442878aed97490"
+    },
     "IDPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -475,6 +553,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "014b88442392d6e0b66e542b7f9c2841f4d9b0cfedeceb1c1c6c6ae53c4d585d"
+    },
+    "IDSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "ade96e0307cf52208eba335ce4919ce11083235e55a67313b0a3e98976a771aa"
     },
     "ILPCEPC": {
       "first_obs": "1997-01-01",
@@ -488,6 +572,12 @@
       "n_obs": 97,
       "sha256": "ce41ffed513b5a27bf4e5f158433391475323e9aba7b973e056dec91d7d071ef"
     },
+    "ILSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "63b454595823b1400f3d1bd1197195c9cb68c12b8fee0c69223ff92cbe5da8d2"
+    },
     "INPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -499,6 +589,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "2878e2c0ad54d01135b006bd12e3c7bc726f8a79d02191aed6232c426ac8c2e5"
+    },
+    "INSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "b0e72f88640203f291c8deda587e03d2a65d2f42f633b91dbd84048274bf3a4f"
     },
     "KSPCEPC": {
       "first_obs": "1997-01-01",
@@ -512,6 +608,12 @@
       "n_obs": 97,
       "sha256": "891a3adb38b4fbeefc7dec77157d3fb8f1130a7f08a2b629b50be5e9c9d86f49"
     },
+    "KSSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "cdcdd1bfc8cb5b829a2dafb9a70ddac790ca920e78acda29e6993824cc8e8075"
+    },
     "KYPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -523,6 +625,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "02cf44bf3636ad2e0c884149363b4d78ce434b1bb80ef1a7fe24eb82360af5c1"
+    },
+    "KYSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "24c5a2e8c54655f17bdcb75ca575950868770b2039b20ffedf18844478179f57"
     },
     "LAPCEPC": {
       "first_obs": "1997-01-01",
@@ -536,6 +644,12 @@
       "n_obs": 97,
       "sha256": "ef37f2b0a9463dfff41f740db7ec6f4bcc988a576a3b7a1f07f6627f454a282c"
     },
+    "LASTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "b2dc9b68b3625ab42b7e439e495c076d8669b78e77e15afc6116f788ebcc4af4"
+    },
     "MAPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -547,6 +661,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "39bb295e2af4bb3c79f57e67e64980655fb3588216b9b4f41c164d7d10ff9182"
+    },
+    "MASTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "57f4cd51c4cb398ae0dde076e9f139a32428677b88cd62f0ccd332add595f182"
     },
     "MDPCEPC": {
       "first_obs": "1997-01-01",
@@ -560,6 +680,12 @@
       "n_obs": 97,
       "sha256": "b1e75828b3ea60ef9a7f5df61c41c537a99d6edfbbaf39c29b11a7d655927854"
     },
+    "MDSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "536feb58862dfda1beb867edfae6034b516902ea248bac4b88920bfa3d00137f"
+    },
     "MEPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -571,6 +697,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "2b5044fa357f2dac67c6a6db8609d303439cb0ccfa2216e89d4e3699814e0a16"
+    },
+    "MESTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "0287498c079acf0aad53f2add06cdc7f506fafd1e64aa027409ff6c686297282"
     },
     "MIPCEPC": {
       "first_obs": "1997-01-01",
@@ -584,6 +716,12 @@
       "n_obs": 97,
       "sha256": "22b95662c45a39b80942e1cd689555d995efa9cfc661af437e40d291021b7b5b"
     },
+    "MISTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "1d66e2a831e841384fe36e5a77391e5c7955b6b1cc98f227227f226353e81424"
+    },
     "MNPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -595,6 +733,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "3168f0ceff58335783e39b7b2d10afd9a82beb622321e2ac1bdf76593fbac4d0"
+    },
+    "MNSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "195cbf8f73fb1ebbce192ace581a193bbdccd6c3192c09b403de51e33fb50048"
     },
     "MOPCEPC": {
       "first_obs": "1997-01-01",
@@ -608,6 +752,12 @@
       "n_obs": 97,
       "sha256": "6b5a9b201f8fdb26f8b21416d0483426ce1bd275539a72a445e79627fd6b9ac4"
     },
+    "MOSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "912e9ea6d32bafeb2ec2ba38a649b6dac0c37f9ec82a3345ddb62ec21ba45643"
+    },
     "MSPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -619,6 +769,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "e58071de42e2b6598a86004482ca118929f5dac7f88128d77696c3c4def62579"
+    },
+    "MSSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "b357d27d21cb846a164efa3f3a23c6ec2e2010d204646a17a5c0987eb8d7a6b6"
     },
     "MTPCEPC": {
       "first_obs": "1997-01-01",
@@ -632,6 +788,12 @@
       "n_obs": 97,
       "sha256": "eb43910b83b19f374129a4ae2811796adcb4ba327110ec349c7b8ab5c22c7eab"
     },
+    "MTSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "43d23dd148a29193fb93aedbefc5a28c0e632305c6364f08ba49a86ce2aa79e3"
+    },
     "NCPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -643,6 +805,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "25b5ff2acc917e16a1f5bd6139e73034939a2d2f4c92c951ce1632e59c36b7a4"
+    },
+    "NCSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "5ffe84da0e93893305b1e5f9ddb3b48f9988e1a9bb554face4b15b7550c68e9d"
     },
     "NDPCEPC": {
       "first_obs": "1997-01-01",
@@ -656,6 +824,12 @@
       "n_obs": 97,
       "sha256": "398e6d168bad70225f02ca8f31d49e836d49f31837b18eb9f8c3dd6e35aeb489"
     },
+    "NDSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "8dfa570ec3b6abf7470138b8f8c802e16a5fb349a7661e88687eb53661eb7ec2"
+    },
     "NEPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -667,6 +841,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "656eabfeaebd5afc437cd61fdf942dfe5fc8e736b25d9c5634e45f12d7d3f494"
+    },
+    "NESTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "7ee31af3c87795cf0a0f1753a8e03c5ddb4bba63f223f75f691374e76ce4b240"
     },
     "NHPCEPC": {
       "first_obs": "1997-01-01",
@@ -680,6 +860,12 @@
       "n_obs": 97,
       "sha256": "2006a4a04cce34a9f1bcee81697fbb85788841a2bc7ec12e5456d4a49cd6b2dc"
     },
+    "NHSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "8722e95fffefca3c4ec3e5590864a709ac1395156e51f1e6124bba8512bfbcec"
+    },
     "NJPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -691,6 +877,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "d9b61d848dc3c6491563ffc60149176472f8776b7607c43a988ed2e4668abfd8"
+    },
+    "NJSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "c0c83b9d6bbd6918ac06825946cb3343b7e738fb3dc47a621836fa1edc2dff96"
     },
     "NMPCEPC": {
       "first_obs": "1997-01-01",
@@ -704,6 +896,12 @@
       "n_obs": 97,
       "sha256": "b0f4b188532108d1903441069af989be83b28036b45fb634bb97a65e401e2847"
     },
+    "NMSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "21fa40f190e9ecbfb58448348bdb615bbaa03cf753e80060b8f54f361dfac269"
+    },
     "NVPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -715,6 +913,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "32571eaa7cd2f6dc52f626141f459801221a4b576a9e34a11a9790e0260dafd9"
+    },
+    "NVSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "165fed59843ccb12ed06dfb7922f7c351814fe16258f66c55248eb73841028d1"
     },
     "NYPCEPC": {
       "first_obs": "1997-01-01",
@@ -728,6 +932,12 @@
       "n_obs": 97,
       "sha256": "f5a2004c9b5bb7e76075da596a6ce8bc592c58b43255ef19ce6493be2a233fda"
     },
+    "NYSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "67ac08e2ec905bc187ac84472f2ba9150dd32350aba104a502d678d8960ec518"
+    },
     "OHPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -739,6 +949,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "92e4252582323b1eb77aace22fd230fa0de69ab7fa5ef183e4ee6b2e8e2dd2c1"
+    },
+    "OHSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "8b89d87f001131e05dbde692ac12f252f17fe707b5e8137d5d9e9962ff400d73"
     },
     "OKPCEPC": {
       "first_obs": "1997-01-01",
@@ -752,6 +968,12 @@
       "n_obs": 97,
       "sha256": "b996a09031428517d8d5d29d1dd2e3fd89757b0573fd8770c51d2c68c4bbf4b5"
     },
+    "OKSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "78464da83465a6535e0119fbe6bd653d60d0180f3150a10e55146ad707611754"
+    },
     "ORPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -763,6 +985,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "c727887fd7b5895ed92941c82d76925bca77e6b3e78c162bc861dadd37deb134"
+    },
+    "ORSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "5a5c508b2e8f9150ed2ef609633e4de9eee3efc527f8293d079249b9c447cfb2"
     },
     "PAPCEPC": {
       "first_obs": "1997-01-01",
@@ -776,6 +1004,12 @@
       "n_obs": 97,
       "sha256": "28e6df3f9eb9773dbed8f4768227878e8d77f6680647cff0a0b75a3d0ab2f232"
     },
+    "PASTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "8c4ad8f76b5c152686405efda5f725628a78a052e3d4cd54bb9619f2bd0ab69c"
+    },
     "RIPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -787,6 +1021,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "72d76ef3d2e71ed0dafac6c9a3eb46ed7e213af32ee56e242ce1c5652e8a4f36"
+    },
+    "RISTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "c50b8e20d51d1fcf3a840ef802253478585d8e3fb9df202c326f7ea7f38b2cd8"
     },
     "SCPCEPC": {
       "first_obs": "1997-01-01",
@@ -800,6 +1040,12 @@
       "n_obs": 97,
       "sha256": "0e51418cfb1216a52bef9d25a9d64c866e350bf638a1d5e2d528a5d6bca1c9df"
     },
+    "SCSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "ae00f4b15c3e02274980678b107b0a4b3f5c9fb5d417e5b57a28f0123ee456fd"
+    },
     "SDPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -811,6 +1057,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "3e8d38aebd935b4dd3bdabdd2ac70655777784869e5dbfad144e7581e26c1eca"
+    },
+    "SDSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "43a2ef0c31bd425b29b5ac93ead8de1fa913a8c57b27ad46dd325b598626f618"
     },
     "TNPCEPC": {
       "first_obs": "1997-01-01",
@@ -824,6 +1076,12 @@
       "n_obs": 97,
       "sha256": "4a626740f430bd3135de495a031ac44925e8a8c653eb15a9c14b8f212f42ade2"
     },
+    "TNSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "8ab226e05681e0615258757799cb5939c940537d914f938c0d9a099f7ce2318b"
+    },
     "TXPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -835,6 +1093,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "a6ac1e1bcb28a64f69d68deaffab1d8b23660075dc6fcf3f5f6d1aa3396a26d7"
+    },
+    "TXSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "707f670c361183fdffde6d5488551b534dabf05df4656cba0b940ad26db7c360"
     },
     "UTPCEPC": {
       "first_obs": "1997-01-01",
@@ -848,6 +1112,12 @@
       "n_obs": 97,
       "sha256": "d18a7166c4af33dae060003df98db926933396061bf34778205100d49d036356"
     },
+    "UTSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "b534ba8eb4e32c50293049bb33a19558dd4e17b6f0d01d2daa3a98f23a75f51e"
+    },
     "VAPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -859,6 +1129,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "0f29647bd08d5c9c6b3ff2c712aa8eb5841f252958ded2bca99f119b19f4734a"
+    },
+    "VASTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "9248d4ef2343bb0fb285bc8463e14f026c436fdee97fa30250fec719da2c53d8"
     },
     "VTPCEPC": {
       "first_obs": "1997-01-01",
@@ -872,6 +1148,12 @@
       "n_obs": 97,
       "sha256": "00ef3e05213f02f12f5315f8cb5b7489696af69866d3a33b48742b2fae4acb86"
     },
+    "VTSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "1e7a4e9fdfc4abbd9bf315a5ab77b28f4a2ba2f6b715c2b4613dbac294bec83d"
+    },
     "WAPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -883,6 +1165,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "afb8fb1e05fbd2932f0cdbb56aff6dd69f1a27621fa0465d842840c5b62c8b9b"
+    },
+    "WASTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "8b0e45e8b1d7e88380e2f944a0785018d311d3b7f63205ebf5247e4b562ecf2d"
     },
     "WIPCEPC": {
       "first_obs": "1997-01-01",
@@ -896,6 +1184,12 @@
       "n_obs": 97,
       "sha256": "a8b518b3400e3a446f02baa9613e6628cfb7844e118068c39788f401f67ec06a"
     },
+    "WISTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "46d66c3969bd7911e81a8b136c018fa166398b5d530f6c9ce7c53759d0040d0c"
+    },
     "WVPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -908,6 +1202,12 @@
       "n_obs": 97,
       "sha256": "432bffe49e4824ded094032c65bddaa462a63a3379e5536b9fc6ee0a7d1482ce"
     },
+    "WVSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "fda45568797c90768b617f5bdef3f07c6b4acd3885f1a43627101a44667d068e"
+    },
     "WYPCEPC": {
       "first_obs": "1997-01-01",
       "last_obs": "2025-01-01",
@@ -919,6 +1219,12 @@
       "last_obs": "2025-01-01",
       "n_obs": 97,
       "sha256": "2dfb0a96cece6ac7f05a6846a914a6c760155844838bbcd6a7bc2ec26911f355"
+    },
+    "WYSTHPI": {
+      "first_obs": "1975-01-01",
+      "last_obs": "2026-07-01",
+      "n_obs": 207,
+      "sha256": "8c4170c6152e863134870898f6983a8a6ae6f8696aed233171b7aa402094d608"
     },
     "nyfed_annual": {
       "bytes": 171511,
