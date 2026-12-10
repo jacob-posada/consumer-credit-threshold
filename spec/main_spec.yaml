@@ -276,3 +276,16 @@ amendments:
       size" comparator ignores the strong autocorrelation of four-quarter moving sums, which inflates
       false passes; block resampling keeps it. Lags two to four make "leads by at least two quarters"
       a direct test.
+  - date: 2026-11-29
+    added_before_running: true     # written after the H3 timing tests, before any H3b estimate
+    change: add H3b, an exploratory size test for groups
+    detail: >
+      H3's tests measure timing and standardize away size. H3b asks whether some groups' card
+      delinquency moves more for the same common movement. Main contrast: lowest versus highest
+      zip-code income quartile. Regress the quarterly change in (quartile 1 minus quartile 4) on the
+      change in the mean of quartiles 2 and 3, with the pandemic indicator and Newey-West errors (4 lags);
+      the slope is beta(q1) - beta(q4). Supported if it is positive with p <= 0.05. Secondary, reported:
+      ages 18-29 versus 60-69, with ages 30-59 as the reference. Each group's own beta is reported.
+    reason: >
+      A widening gap with common timing is fragility that aggregates understate but that H3's timing
+      tests cannot see. H3b is exploratory and does not change the H3 verdict.

@@ -71,3 +71,19 @@ def test_verdict_rule():
     assert h3.verdict(prim, {"age": yes}).startswith("fully")
     assert h3.verdict(prim, {"age": no}).startswith("partially")
     assert h3.verdict(pd.DataFrame({"lead_p_holm": [0.5]}), {"age": no}).startswith("refuted")
+
+
+def test_stress_beta_contrast_recovers_planted_amplitudes():
+    rng = np.random.default_rng(6)
+    n = 300
+    common = np.cumsum(rng.normal(size=n))
+    p = pd.DataFrame({
+        "hi": 2.0 * common + 0.2 * rng.normal(size=n).cumsum(),
+        "lo": 0.5 * common + 0.2 * rng.normal(size=n).cumsum(),
+        "r1": common + 0.2 * rng.normal(size=n).cumsum(),
+        "r2": common + 0.2 * rng.normal(size=n).cumsum(),
+        "pandemic": 0,
+    }, index=idx(n))
+    r = h3.stress_beta_contrast(p, "hi", "lo", ["r1", "r2"])
+    assert r["beta_high"] == pytest.approx(2.0, abs=0.15) and r["beta_low"] == pytest.approx(0.5, abs=0.15)
+    assert r["difference"] == pytest.approx(1.5, abs=0.2) and r["p_difference"] < 0.001

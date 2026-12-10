@@ -163,7 +163,54 @@ def run(panel: pd.DataFrame, form: str = "differences", reps: int | None = None)
     return {"primary": primary, "loans": loans, "divergence": div, "verdict": verdict(primary, div)}
 
 
+def stress_beta_contrast(panel: pd.DataFrame, high: str, low: str, reference: list[str]) -> dict:
+    """H3b (amendment 2026-11-29): does `high` move more than `low` per point of common movement?
+
+    Regress (d high - d low) on d reference, where reference is the equal-weighted mean of groups that are
+    neither, plus the pandemic indicator; the slope is beta_high - beta_low, in percentage points of
+    delinquency per point of reference movement. Newey-West errors (4 lags). Each group's own beta is
+    reported too (its change on d reference).
+    """
+    ref = panel[reference].mean(axis=1, skipna=False).diff()
+    out = {"high": high, "low": low, "reference": ", ".join(reference)}
+    for name, y in [("beta_high", panel[high].diff()), ("beta_low", panel[low].diff()),
+                    ("difference", panel[high].diff() - panel[low].diff())]:
+        d = pd.DataFrame({"y": y, "ref": ref, "pandemic": panel["pandemic"].astype(float)}).dropna()
+        cols = ["ref"] + (["pandemic"] if d["pandemic"].nunique() > 1 else [])
+        X = np.column_stack([np.ones(len(d)), d[cols].values])
+        beta, resid, xtx_inv = ols(d["y"].values, X)
+        cov = newey_west_cov(X, resid, xtx_inv, NW_LAGS)
+        b, se = float(beta[1]), float(np.sqrt(cov[1, 1]))
+        out[name], out[f"se_{name}"] = b, se
+        if name == "difference":
+            out["p_difference"] = float(2 * (1 - stats.t.cdf(abs(b / se), len(d) - X.shape[1])))
+            out["n"] = len(d)
+    return out
+
+
+H3B_CONTRASTS = {
+    "income: lowest vs highest quartile (main)": ("inc_q1", "inc_q4", ["inc_q2", "inc_q3"]),
+    "age: 18-29 vs 60-69": ("age_cc_18_29", "age_cc_60_69", ["age_cc_30_39", "age_cc_40_49", "age_cc_50_59"]),
+}
+
+
+def run_h3b(panel: pd.DataFrame) -> pd.DataFrame:
+    rows = [{"contrast": k, **stress_beta_contrast(panel, *v)} for k, v in H3B_CONTRASTS.items()]
+    return pd.DataFrame(rows).set_index("contrast")
+
+
 def main() -> int:
+    if "--h3b" in sys.argv:
+        res = run_h3b(load_panel())
+        res.to_csv(PATHS["tables"] / "h3b_stress_beta.csv")
+        print("H3b: stress beta, change in a group's delinquency per point of change in the reference groups (first differences)")
+        print(res.drop(columns="reference").round(3).T.to_string())
+        main_p = res.iloc[0]["p_difference"]; main_d = res.iloc[0]["difference"]
+        ok = main_p <= ALPHA and main_d > 0
+        print(f"\nVerdict (main contrast, needs difference > 0 with p <= {ALPHA}): "
+              + ("supported: low-income areas' delinquency moves more than high-income areas' with the same common movement" if ok
+                 else "refuted: no larger response in low-income areas"))
+        return 0
     panel = load_panel()
     PATHS["tables"].mkdir(parents=True, exist_ok=True)
     for form in ("differences", "levels"):
