@@ -32,3 +32,6 @@ note/.quarto/
 # Local notes for Claude Code (handoff); never committed
 CLAUDE.md
 CLAUDE.local.md
+
+# Local copy of the research brief (exported from Claude Docs); never committed
+RESEARCH_BRIEF.md

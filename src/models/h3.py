@@ -163,18 +163,29 @@ def run(panel: pd.DataFrame, form: str = "differences", reps: int | None = None)
     return {"primary": primary, "loans": loans, "divergence": div, "verdict": verdict(primary, div)}
 
 
-def stress_beta_contrast(panel: pd.DataFrame, high: str, low: str, reference: list[str]) -> dict:
+def stress_beta_contrast(panel: pd.DataFrame, high: str, low: str, reference: list[str],
+                         form: str = "points") -> dict:
     """H3b (amendment 2026-11-29): does `high` move more than `low` per point of common movement?
 
     Regress (d high - d low) on d reference, where reference is the equal-weighted mean of groups that are
     neither, plus the pandemic indicator; the slope is beta_high - beta_low, in percentage points of
     delinquency per point of reference movement. Newey-West errors (4 lags). Each group's own beta is
     reported too (its change on d reference).
+
+    form="logs" is the POST-HOC check (amendment 2026-12-09): every series, and the reference mean, in
+    natural logs before differencing, so slopes are elasticities (percent change per percent change in
+    the reference). It cannot change the H3b verdict. Each group's mean level is reported with it.
     """
-    ref = panel[reference].mean(axis=1, skipna=False).diff()
-    out = {"high": high, "low": low, "reference": ", ".join(reference)}
-    for name, y in [("beta_high", panel[high].diff()), ("beta_low", panel[low].diff()),
-                    ("difference", panel[high].diff() - panel[low].diff())]:
+    if form not in ("points", "logs"):
+        raise ValueError(f"form must be 'points' or 'logs', not {form!r}")
+    f = np.log if form == "logs" else (lambda s: s)
+    ref = f(panel[reference].mean(axis=1, skipna=False)).diff()
+    dh, dl = f(panel[high]).diff(), f(panel[low]).diff()
+    out = {"high": high, "low": low, "reference": ", ".join(reference), "form": form}
+    if form == "logs":
+        both = panel[[high, low]].dropna()
+        out["mean_level_high"], out["mean_level_low"] = float(both[high].mean()), float(both[low].mean())
+    for name, y in [("beta_high", dh), ("beta_low", dl), ("difference", dh - dl)]:
         d = pd.DataFrame({"y": y, "ref": ref, "pandemic": panel["pandemic"].astype(float)}).dropna()
         cols = ["ref"] + (["pandemic"] if d["pandemic"].nunique() > 1 else [])
         X = np.column_stack([np.ones(len(d)), d[cols].values])
@@ -194,14 +205,16 @@ H3B_CONTRASTS = {
 }
 
 
-def run_h3b(panel: pd.DataFrame) -> pd.DataFrame:
-    rows = [{"contrast": k, **stress_beta_contrast(panel, *v)} for k, v in H3B_CONTRASTS.items()]
+def run_h3b(panel: pd.DataFrame, form: str = "points") -> pd.DataFrame:
+    rows = [{"contrast": k, **stress_beta_contrast(panel, *v, form=form)} for k, v in H3B_CONTRASTS.items()]
     return pd.DataFrame(rows).set_index("contrast")
 
 
 def main() -> int:
     if "--h3b" in sys.argv:
-        res = run_h3b(load_panel())
+        panel = load_panel()
+        PATHS["tables"].mkdir(parents=True, exist_ok=True)
+        res = run_h3b(panel)
         res.to_csv(PATHS["tables"] / "h3b_stress_beta.csv")
         print("H3b: stress beta, change in a group's delinquency per point of change in the reference groups (first differences)")
         print(res.drop(columns="reference").round(3).T.to_string())
@@ -210,6 +223,12 @@ def main() -> int:
         print(f"\nVerdict (main contrast, needs difference > 0 with p <= {ALPHA}): "
               + ("supported: low-income areas' delinquency moves more than high-income areas' with the same common movement" if ok
                  else "refuted: no larger response in low-income areas"))
+        logs = run_h3b(panel, form="logs")
+        logs.to_csv(PATHS["tables"] / "h3b_stress_beta_logs_posthoc.csv")
+        print("\nPOST-HOC (amendment 2026-12-09; cannot change the verdict above): the same regressions in logs,"
+              "\nso slopes are percent changes per percent change in the reference groups")
+        print(logs.drop(columns=["reference", "form"]).round(3).T.to_string())
+        print(f"\nWritten: {PATHS['tables']}/h3b_stress_beta.csv and h3b_stress_beta_logs_posthoc.csv")
         return 0
     panel = load_panel()
     PATHS["tables"].mkdir(parents=True, exist_ok=True)

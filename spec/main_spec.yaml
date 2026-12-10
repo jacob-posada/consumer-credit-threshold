@@ -289,3 +289,17 @@ amendments:
     reason: >
       A widening gap with common timing is fragility that aggregates understate but that H3's timing
       tests cannot see. H3b is exploratory and does not change the H3 verdict.
+  - date: 2026-12-09
+    added_before_running: false    # recorded after the H3b result (in points) was seen
+    change: record a post-hoc check of H3b in logs (proportional changes)
+    detail: >
+      Not pre-registered and cannot change the H3b verdict. The same regressions as H3b, same contrasts,
+      reference groups, pandemic indicator and Newey-West errors (4 lags), with every series in natural
+      logs before differencing: the change in log delinquency of each group, and of their difference, on
+      the change in the log of the reference mean. The slopes are then elasticities: the percent change in
+      a group's delinquency per one percent change in the reference. Reported beside the H3b table, in
+      its own table labelled post-hoc, with each group's mean delinquency level over the sample.
+    reason: >
+      Lowest-income areas have much higher card delinquency than highest-income areas, so equal
+      proportional swings produce larger swings in points. The test in points cannot tell "more
+      sensitive" from "same sensitivity on a higher base"; the test in logs can.

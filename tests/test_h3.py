@@ -87,3 +87,31 @@ def test_stress_beta_contrast_recovers_planted_amplitudes():
     r = h3.stress_beta_contrast(p, "hi", "lo", ["r1", "r2"])
     assert r["beta_high"] == pytest.approx(2.0, abs=0.15) and r["beta_low"] == pytest.approx(0.5, abs=0.15)
     assert r["difference"] == pytest.approx(1.5, abs=0.2) and r["p_difference"] < 0.001
+
+
+def test_stress_beta_contrast_in_logs_separates_base_from_sensitivity():
+    # Planted: both groups have the same elasticity (1.0) to the common factor, but "hi" sits on a
+    # base three times higher. In points "hi" moves about three times as much; in logs the difference is 0.
+    rng = np.random.default_rng(7)
+    n = 300
+    common = 0.05 * np.cumsum(rng.normal(size=n))
+    noise = lambda: 0.01 * rng.normal(size=n).cumsum()
+    p = pd.DataFrame({
+        "hi": 6.0 * np.exp(common + noise()),
+        "lo": 2.0 * np.exp(common + noise()),
+        "r1": 4.0 * np.exp(common + noise()),
+        "r2": 4.0 * np.exp(common + noise()),
+        "pandemic": 0,
+    }, index=idx(n))
+    pts = h3.stress_beta_contrast(p, "hi", "lo", ["r1", "r2"])
+    logs = h3.stress_beta_contrast(p, "hi", "lo", ["r1", "r2"], form="logs")
+    assert pts["difference"] > 0.5 and pts["p_difference"] < 0.001
+    assert logs["beta_high"] == pytest.approx(1.0, abs=0.1) and logs["beta_low"] == pytest.approx(1.0, abs=0.1)
+    assert abs(logs["difference"]) < 0.1 and logs["p_difference"] > 0.05
+    assert logs["mean_level_high"] == pytest.approx(3 * logs["mean_level_low"], rel=0.15)
+
+
+def test_stress_beta_contrast_rejects_unknown_form():
+    p = pd.DataFrame({"a": [1.0, 2.0], "b": [1.0, 2.0], "c": [1.0, 2.0], "pandemic": 0})
+    with pytest.raises(ValueError):
+        h3.stress_beta_contrast(p, "a", "b", ["c"], form="percent")
